@@ -64,6 +64,7 @@ button.big { font-size: 24px; padding: 16px 28px; }
 .rolecard h3 { margin: 0; font-size: 30px; }
 .rolecard .desc { font-size: 17px; line-height: 1.45; text-align: center; }
 .rolecard .desc .en { color: #6a6275; display: block; font-size: 14px; }
+.rolecard .en, .rv .en, .rolecard .hourbig .en { color: #6a6275; }
 .rolecard .team { font-size: 18px; background: #f2c94c55; border-radius: 12px; padding: 6px 10px; }
 .dicewrap { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 6px; }
 .dicewrap .die { cursor: pointer; }
@@ -119,13 +120,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
 .bot.grab { animation: grab .9s ease; }
 @keyframes grab { 40% { transform: translateY(-14px) scale(1.15); } }
 .talklog { width: min(680px, 100%); display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
-.bubble { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border-radius: 16px; padding: 8px 12px; font-size: 17px; line-height: 1.45; animation: pop .4s ease; }
+.bubble { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: var(--panel); border-radius: 16px; padding: 8px 12px; font-size: 17px; line-height: 1.45; animation: pop .4s ease; }
 .bubble b { color: var(--gold); white-space: nowrap; }
 .bubble .en { display: block; font-size: 14px; }
 .claimrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid #3a4a80; }
 .claimrow b { min-width: 90px; font-size: 18px; }
 .claimrow button { min-width: 48px; padding: 8px 10px; font-size: 18px; }
 .claimrow button.sel { background: var(--gold); color: #3a2a06; border-color: #ffe18a; font-weight: 700; }
+#voteGrid.tallymode { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+#botVoteBox { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+#botVoteBox .bubble { padding: 6px 10px; font-size: 16px; align-items: center; }
+.tally span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tally { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #34457d; border: 1px solid #5267a8; border-radius: 16px; padding: 8px 10px; font-size: 19px; }
 .tally.out { opacity: .3; }
 .tally .cnt { font-size: 26px; font-weight: 800; min-width: 34px; text-align: center; color: var(--gold); }
@@ -230,7 +235,6 @@ dialog button.primary { background: var(--red); color: #fff; border-color: var(-
     <div id="claimRows"></div>
     <div class="btns"><button class="primary big" id="claimGo">聽電腦兔仔講<small>Hear the computer rabbits</small></button></div>
   </div>
-  <div class="talklog" id="talkLog"></div>
   <div class="clock" id="clock">3:00</div>
   <p class="lead" id="dawnTip"></p>
   <div class="btns" id="dawnBtns">
@@ -239,6 +243,7 @@ dialog button.primary { background: var(--red); color: #fff; border-color: var(-
     <button class="primary big" id="toVote">投票<small>Vote now</small></button>
   </div>
   <div class="btns" id="dawnBtns2"><button class="ghost" id="recheck">🔒 再睇自己身份<small>Check my card</small></button></div>
+  <div class="talklog" id="talkLog"></div>
 </section>
 
 <section class="screen center" id="vote">
@@ -1234,7 +1239,7 @@ if (typeof module !== 'undefined') module.exports = ART;
       st.names.forEach(function (x, i) {
         if (!st.isBot[i] || (voteAllowed && voteAllowed.indexOf(i) >= 0)) return; // tied rabbits sit out
         var t = MBBOT.vote(st, i, rand, voteAllowed); if (t < 0) return;
-        tally[t]++; lines.push('<div class="bubble">' + ART.rabbit('rabbit', 34, false) + '<div><b>' + esc(st.names[i]) + ' 🤖</b> 👉 ' + nm(t) + '</div></div>');
+        tally[t]++; lines.push('<div class="bubble"><b>' + esc(st.names[i]) + ' 🤖</b> 👉 ' + nm(t) + '</div>');
       });
       $('botVoteBox').innerHTML = lines.join('');
       st.botVotes = tally.slice(); saveGame();
@@ -1251,7 +1256,7 @@ if (typeof module !== 'undefined') module.exports = ART;
     return max ? tally.map(function (v, i) { return v === max && (!voteAllowed || voteAllowed.indexOf(i) >= 0) ? i : -1; }).filter(function (i) { return i >= 0; }) : [];
   }
   function drawVoteGrid() {
-    var g = $('voteGrid'); g.innerHTML = '';
+    var g = $('voteGrid'); g.innerHTML = ''; g.classList.toggle('tallymode', !!tally);
     if (tally) {
       var top = tallyTop();
       st.names.forEach(function (x, i) {
