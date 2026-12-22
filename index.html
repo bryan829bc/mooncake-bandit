@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>月餅神偷 Mooncake Bandit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="月餅神偷">
+<meta name="theme-color" content="#1b2547">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root { --bg: #1b2547; --panel: #26335f; --ink: #f7f3ea; --muted: #b9c2e0; --gold: #f2c94c; --cake: #d9963b; --red: #d8433a; --good: #3fa66b; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 70% 10%, #33427a 0%, var(--bg) 70%); color: var(--ink);
+  font-family: -apple-system, "PingFang HK", "PingFang TC", "Heiti TC", "Noto Sans TC", system-ui, sans-serif;
+  overscroll-behavior: none; touch-action: manipulation; -webkit-user-select: none; user-select: none; overflow: hidden; }
+body { height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.screen { display: none; height: 100%; flex-direction: column; align-items: center; overflow-y: auto; padding: 18px 20px 24px; -webkit-overflow-scrolling: touch; }
+.screen.on { display: flex; }
+.center { justify-content: center; text-align: center; }
+h1 { margin: 6px 0 2px; font-size: 44px; letter-spacing: 2px; }
+h1 small, h2 small { display: block; font-size: 18px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+h2 { margin: 6px 0 10px; font-size: 30px; text-align: center; }
+.en { color: var(--muted); font-size: .8em; font-weight: 400; }
+p.lead { font-size: 20px; line-height: 1.45; max-width: 640px; margin: 8px 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0; }
+button { font: inherit; color: var(--ink); background: #34457d; border: 1px solid #5267a8; border-radius: 16px; padding: 12px 18px; min-width: 96px;
+  font-size: 19px; cursor: pointer; touch-action: manipulation; }
+button small { display: block; font-size: 13px; color: var(--muted); }
+button:active { transform: scale(.96); }
+button:disabled { opacity: .4; }
+button.primary { background: var(--red); border-color: #f07a70; font-weight: 600; }
+button.primary small { color: #ffe0dc; }
+button.gold { background: var(--gold); color: #3a2a06; border-color: #ffe18a; font-weight: 600; }
+button.gold small { color: #6a4c0a; }
+button.ghost { background: transparent; }
+button.big { font-size: 24px; padding: 16px 28px; }
+.card { background: var(--panel); border-radius: 22px; padding: 16px 18px; width: min(680px, 100%); margin: 8px 0; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lbl { font-size: 17px; min-width: 120px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { min-width: 58px; padding: 10px 12px; border-radius: 14px; }
+.chip.sel { background: var(--gold); color: #3a2a06; border-color: #ffe18a; font-weight: 700; }
+.chip.sel small { color: #6a4c0a; }
+.names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.names input { font: inherit; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 1px solid #5267a8; background: #1b2547; color: var(--ink); width: 100%; -webkit-user-select: text; user-select: text; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #3a4a80; font-size: 17px; }
+.opt input[type=checkbox] { width: 26px; height: 26px; flex: none; accent-color: var(--gold); }
+.opt small { display: block; color: var(--muted); font-size: 14px; }
+.opt select { font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 10px; background: #1b2547; color: var(--ink); border: 1px solid #5267a8; }
+.note { font-size: 15px; color: var(--muted); line-height: 1.45; }
+.note b { color: var(--gold); font-weight: 600; }
+.err { color: #ff8a80; font-size: 16px; min-height: 20px; }
+#topbar { position: fixed; top: calc(env(safe-area-inset-top) + 8px); right: calc(env(safe-area-inset-right) + 10px); display: flex; gap: 8px; z-index: 6; }
+#topbar button { min-width: 0; padding: 8px 12px; font-size: 16px; background: #26335fcc; }
+/* private card */
+.rolecard { width: min(420px, 92vw); min-height: 360px; border-radius: 26px; background: #f7f3ea; color: #2b2433; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 10px 30px #0008; }
+.rolecard.back { background: repeating-linear-gradient(45deg, #2c3a63 0 16px, #33427a 16px 32px); color: var(--ink); justify-content: center; border: 4px solid var(--gold); cursor: pointer; }
+.rolecard h3 { margin: 0; font-size: 30px; }
+.rolecard .desc { font-size: 17px; line-height: 1.45; text-align: center; }
+.rolecard .desc .en { color: #6a6275; display: block; font-size: 14px; }
+.rolecard .team { font-size: 18px; background: #f2c94c55; border-radius: 12px; padding: 6px 10px; }
+.dicewrap { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 6px; }
+.dicewrap .die { cursor: pointer; }
+.die.rolling { animation: tumble .12s linear infinite; }
+@keyframes tumble { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(16deg) scale(.9); } 100% { transform: rotate(0); } }
+.hourbig { font-size: 26px; font-weight: 700; }
+/* night */
+#night { background: #070b1a; position: relative; }
+#night .hour { font-size: 92px; font-weight: 800; color: #6f7bb0; margin-top: 4vh; line-height: 1; }
+#night .hour small { display: block; font-size: 22px; font-weight: 400; color: #4f5a88; margin-top: 6px; }
+#night .dots { display: flex; gap: 10px; margin: 16px 0; }
+#night .dots i { width: 14px; height: 14px; border-radius: 50%; background: #222b4d; }
+#night .dots i.done { background: #4f5a88; } #night .dots i.now { background: #c9d4ff; }
+#cakeBtn { background: none; border: none; padding: 0; min-width: 0; margin: 2vh 0; }
+#cakeBtn.wob { animation: wob .4s ease; }
+#cakeBtn.gone { animation: gone .7s ease forwards; }
+@keyframes wob { 30% { transform: rotate(-6deg); } 70% { transform: rotate(6deg); } }
+@keyframes gone { to { transform: translate(40vw, 10vh) rotate(90deg) scale(.4); opacity: 0; } }
+#timer { width: min(420px, 80vw); height: 10px; border-radius: 6px; background: #161d38; overflow: hidden; margin: 10px 0; }
+#timer i { display: block; height: 100%; width: 0; background: #4f5a88; transition: width .2s linear; }
+#peekBtn { background: #1d2547; border-color: #39457a; color: #aab4dd; font-size: 22px; padding: 14px 26px; }
+#night .hint { color: #4f5a88; font-size: 15px; max-width: 560px; text-align: center; line-height: 1.4; }
+.overlay { position: fixed; inset: 0; background: #070b1af2; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 8; padding: 20px; }
+.overlay.on { display: flex; }
+.namegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; width: min(680px, 94vw); }
+.namegrid button { font-size: 20px; padding: 16px 8px; }
+.namegrid button.sel { background: var(--gold); color: #3a2a06; border-color: #ffe18a; font-weight: 700; }
+.namegrid button.out { opacity: .3; }
+#peekShow { font-size: 30px; text-align: center; color: #c9d4ff; }
+/* dawn */
+.clock { font-size: 72px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold); }
+.plate { margin: 4px 0; }
+/* result */
+.reveal { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+.rv { background: #f7f3ea; color: #2b2433; border-radius: 20px; padding: 10px 14px; text-align: center; min-width: 150px; animation: pop .5s ease; }
+.rv b { display: block; font-size: 20px; }
+@keyframes pop { from { transform: scale(.6) rotateY(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.verdict { font-size: 34px; font-weight: 800; margin: 8px 0; text-align: center; }
+.verdict.good { color: #8fe3ae; } .verdict.bad { color: #ff9b8f; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+.tbl td, .tbl th { padding: 8px 6px; border-bottom: 1px solid #3a4a80; text-align: left; }
+.tbl th { color: var(--muted); font-weight: 400; font-size: 14px; }
+.tbl .win { color: #8fe3ae; font-weight: 700; }
+/* host */
+.hostlist { width: min(680px, 100%); }
+.hostrow { display: flex; align-items: center; gap: 12px; background: var(--panel); border-radius: 16px; padding: 10px 14px; margin: 8px 0; font-size: 20px; }
+.tag { font-size: 14px; padding: 3px 8px; border-radius: 9px; background: #3a4a80; }
+.tag.b { background: var(--red); } .tag.l { background: #c8402e; } .tag.o { background: #3d5a99; }
+/* computer rabbits */
+.botrow { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 8px 0 0; min-height: 0; }
+.bot { display: flex; flex-direction: column; align-items: center; font-size: 14px; color: #4f5a88; transition: transform .3s; }
+.bot.awake { color: #c9d4ff; transform: translateY(-6px); }
+.bot.grab { animation: grab .9s ease; }
+@keyframes grab { 40% { transform: translateY(-14px) scale(1.15); } }
+.talklog { width: min(680px, 100%); display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
+.bubble { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border-radius: 16px; padding: 8px 12px; font-size: 17px; line-height: 1.45; animation: pop .4s ease; }
+.bubble b { color: var(--gold); white-space: nowrap; }
+.bubble .en { display: block; font-size: 14px; }
+.claimrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid #3a4a80; }
+.claimrow b { min-width: 90px; font-size: 18px; }
+.claimrow button { min-width: 48px; padding: 8px 10px; font-size: 18px; }
+.claimrow button.sel { background: var(--gold); color: #3a2a06; border-color: #ffe18a; font-weight: 700; }
+.tally { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #34457d; border: 1px solid #5267a8; border-radius: 16px; padding: 8px 10px; font-size: 19px; }
+.tally.out { opacity: .3; }
+.tally .cnt { font-size: 26px; font-weight: 800; min-width: 34px; text-align: center; color: var(--gold); }
+.tally button { min-width: 44px; padding: 6px 10px; font-size: 22px; }
+.tally.top { outline: 3px solid var(--gold); }
+dialog { border: none; border-radius: 22px; padding: 20px 22px; max-width: min(680px, 94vw); max-height: 92dvh; overflow: auto; background: #fbf7ee; color: #1b2a36; }
+dialog::backdrop { background: #000b; }
+dialog h2 { text-align: left; }
+dialog h3 { margin: 16px 0 8px; font-size: 19px; }
+dialog li { margin-bottom: 9px; line-height: 1.45; } dialog li .en { display: block; font-size: 14px; color: #66788a; }
+dialog .en { color: #66788a; }
+dialog button { background: #e6edf3; color: #1b2a36; border-color: #c7d4df; font-size: 17px; }
+dialog button.primary { background: var(--red); color: #fff; border-color: var(--red); }
+#toast { position: fixed; left: 50%; bottom: 10%; transform: translateX(-50%); background: #000c; color: #fff; padding: 12px 20px; border-radius: 16px; font-size: 19px; text-align: center;
+  pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 9; max-width: 86vw; }
+#toast.show { opacity: 1; }
+@media (max-width: 560px) { h1 { font-size: 34px; } .names { grid-template-columns: 1fr; } #night .hour { font-size: 70px; } }
+@media (orientation: landscape) and (max-height: 820px) { #night .hour { font-size: 70px; margin-top: 1vh; } #cakeBtn svg { width: 150px; height: 150px; } }
+</style>
+</head>
+<body>
+<div id="topbar"><button id="voiceBtn">🔊</button><button id="rulesBtn">📖 規則</button></div>
+
+<section class="screen center" id="home">
+  <div id="homeArt"></div>
+  <h1>月餅神偷<small>Mooncake Bandit</small></h1>
+  <p class="lead">中秋夜，一班眼瞓兔仔守住最後一個月餅，入面有一隻係神偷。iPad 做主持，由一點叫到六點，天光搵出神偷！<br><span class="en">A bunny bluffing game for 4 to 8 players. The iPad is your host.</span></p>
+  <div class="btns">
+    <button class="primary big" id="newBtn">開始新一局<small>New game</small></button>
+    <button id="resumeBtn" hidden>繼續上一局<small>Resume</small></button>
+    <button id="scoreBtn">🏆 計分<small>Scores</small></button>
+  </div>
+</section>
+
+<section class="screen" id="setup">
+  <h2>設定<small>Set up</small></h2>
+  <div class="card">
+    <div class="row"><span class="lbl">真人玩家<br><span class="en">People</span></span><div class="chips" id="countChips"></div></div>
+    <div class="row" style="margin-top:10px"><span class="lbl">電腦兔仔<br><span class="en">Computer rabbits</span></span><div class="chips" id="botChips"></div></div>
+    <div class="row" style="margin-top:10px" id="levelRow"><span class="lbl">電腦難度<br><span class="en">Computer level</span></span><div class="chips" id="levelChips">
+      <button class="chip" data-level="easy">簡單<small>Easy</small></button><button class="chip" data-level="hard">進階<small>Advanced</small></button></div></div>
+    <p class="note" id="sizeNote"></p>
+  </div>
+  <div class="card"><div class="lbl" style="margin-bottom:8px">玩家名 <span class="en">Names</span></div><div class="names" id="nameBox"></div></div>
+  <div class="card">
+    <div class="row"><span class="lbl">邊個主持<br><span class="en">Host</span></span><div class="chips" id="hostChips">
+      <button class="chip" data-host="app">iPad 主持<small>App hosts</small></button>
+      <button class="chip" data-host="human">真人主持<small>A person hosts</small></button></div></div>
+    <p class="note" id="hostNote"></p>
+    <div class="opt"><div style="flex:1">每個鐘醒幾耐<small>Seconds awake each hour</small></div><select id="optWake"><option value="6">6 秒</option><option value="8">8 秒</option><option value="10">10 秒</option><option value="12">12 秒</option><option value="15">15 秒</option></select></div>
+    <div class="opt"><div style="flex:1">天光傾偈幾耐<small>Talk time at dawn</small></div><select id="optTalk"><option value="2">2 分鐘</option><option value="3">3 分鐘</option><option value="4">4 分鐘</option><option value="5">5 分鐘</option><option value="8">8 分鐘</option></select></div>
+    <label class="opt"><input type="checkbox" id="optLookout"><div>加把風兔<small>Add a Lookout (Bandit's partner). Default on for 7 to 8 players.</small></div></label>
+    <label class="opt"><input type="checkbox" id="optOwl"><div>加夜更兔<small>Add a Night Owl (good rabbit, wakes at two hours). Turn on if the Bandit keeps winning.</small></div></label>
+    <div class="opt"><div style="flex:1">平票點算<small>When the vote is a tie</small></div><select id="optTie"><option value="revote">再指一次 Point again</option><option value="all">全部揭 Reveal all tied</option></select></div>
+    <div class="opt"><div style="flex:1">語音<small>Voice</small></div><select id="optLang"><option value="yue">廣東話</option><option value="en">English</option><option value="both">兩樣都講 Both</option><option value="off">關 Off</option></select></div>
+  </div>
+  <div class="err" id="setupErr"></div>
+  <div class="btns"><button id="setupBack">‹ 返回<small>Back</small></button><button class="primary big" id="setupGo">派身份<small>Deal roles</small></button></div>
+</section>
+
+<section class="screen center" id="deal">
+  <p class="note" id="dealCount"></p>
+  <h2 id="dealWho"></h2>
+  <div id="dealCard"></div>
+  <div class="btns" id="dealBtns"></div>
+</section>
+
+<section class="screen center" id="ready">
+  <div id="readyArt"></div>
+  <h2>全部準備好<small>Everyone is ready</small></h2>
+  <p class="lead" id="readyText"></p>
+  <div class="btns"><button class="primary big" id="nightBtn">🌙 開始天黑<small>Start the night</small></button></div>
+</section>
+
+<section class="screen center" id="night">
+  <div class="hour" id="nightHour">🌙</div>
+  <div class="dots" id="nightDots"></div>
+  <div class="botrow" id="botRow"></div>
+  <button id="cakeBtn" aria-label="月餅 mooncake"></button>
+  <div id="timer"><i></i></div>
+  <button id="peekBtn" hidden>👀 偷睇<small>Peek</small></button>
+  <p class="hint" id="nightHint">叫到你嘅鐘數先擘眼。得你一個起身，可以撳「偷睇」。神偷起身就撳月餅偷走佢。<br>Open your eyes only at your hour. Alone? Tap Peek. Bandit: tap the mooncake.</p>
+  <div class="btns"><button class="ghost" id="pauseBtn">⏸ 暫停<small>Pause</small></button></div>
+</section>
+
+<section class="screen" id="hostNight">
+  <h2 id="hostHour"></h2>
+  <p class="note" id="hostSay" style="font-size:18px;text-align:center"></p>
+  <div class="hostlist" id="hostList"></div>
+  <div class="btns">
+    <button id="hostWake">📢 讀「起身」<small>Read wake call</small></button>
+    <button id="hostSleep">📢 讀「瞓返」<small>Read sleep call</small></button>
+    <button class="primary big" id="hostNext">下一個鐘 ›<small>Next hour</small></button>
+  </div>
+</section>
+
+<section class="screen center" id="dawn">
+  <div class="plate" id="dawnPlate"></div>
+  <h2>天光！月餅唔見咗！<small>Dawn! The mooncake is gone!</small></h2>
+  <div class="card" id="claimBox" hidden>
+    <p class="note" style="margin-top:0">每位真人玩家報你話自己幾點起身（可以講大話），電腦兔仔會聽住。 Each person picks the hour they claim. The computer rabbits will listen.</p>
+    <div id="claimRows"></div>
+    <div class="btns"><button class="primary big" id="claimGo">聽電腦兔仔講<small>Hear the computer rabbits</small></button></div>
+  </div>
+  <div class="talklog" id="talkLog"></div>
+  <div class="clock" id="clock">3:00</div>
+  <p class="lead" id="dawnTip"></p>
+  <div class="btns" id="dawnBtns">
+    <button id="moreTime">+1 分鐘<small>More time</small></button>
+    <button id="pauseTalk">⏸ 暫停<small>Pause</small></button>
+    <button class="primary big" id="toVote">投票<small>Vote now</small></button>
+  </div>
+  <div class="btns" id="dawnBtns2"><button class="ghost" id="recheck">🔒 再睇自己身份<small>Check my card</small></button></div>
+</section>
+
+<section class="screen center" id="vote">
+  <h2 id="voteTitle">一齊指！<small>Point together!</small></h2>
+  <p class="lead" id="voteText"></p>
+  <div class="btns" id="voteGoBox"><button class="gold big" id="voteGo">三、二、一，指！<small>3, 2, 1, point!</small></button></div>
+  <div class="talklog" id="botVoteBox"></div>
+  <div class="namegrid" id="voteGrid"></div>
+  <div class="btns"><button class="primary big" id="voteOk" disabled>確定<small>Confirm</small></button></div>
+</section>
+
+<section class="screen center" id="result">
+  <div class="reveal" id="revealBox"></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="card"><table class="tbl" id="roleTable"></table></div>
+  <div class="btns"><button class="primary big" id="nextRound">下一局<small>Next round</small></button><button id="toHome">主頁<small>Home</small></button><button id="scoreBtn2">🏆 計分<small>Scores</small></button></div>
+</section>
+
+<div class="overlay" id="peekBox">
+  <h2 id="peekTitle" style="color:#c9d4ff">偷睇邊個？<small>Peek at whom?</small></h2>
+  <div class="namegrid" id="peekGrid"></div>
+  <div id="peekShow"></div>
+  <div class="btns"><button id="peekClose">收埋<small>Hide</small></button></div>
+</div>
+
+<div class="overlay" id="checkBox" style="background:#1b2547f8">
+  <h2>邊個想再睇？<small>Who wants to check?</small></h2>
+  <p class="note">其他人望開。 Everyone else look away.</p>
+  <div class="namegrid" id="checkGrid"></div>
+  <div id="checkCard" style="margin-top:12px"></div>
+  <div class="btns"><button id="checkClose">收埋<small>Hide</small></button></div>
+</div>
+
+<dialog id="rulesDlg"><div id="rulesBody"></div><div class="btns" style="justify-content:flex-end"><button id="rulesRead">📢 讀出嚟</button><button class="primary" id="rulesClose">明白</button></div></dialog>
+<dialog id="scoreDlg"><h2>計分 <small>Scores</small></h2><div id="scoreBody"></div><div class="btns" style="justify-content:flex-end"><button id="scoreReset">清除分數</button><button class="primary" id="scoreClose">關閉</button></div></dialog>
+<div id="toast"></div>
+<script>
+var MB_LINES = {"intro": ["歡迎嚟到月餅神偷！中秋夜，一班兔仔守住最後一個月餅，但係佢哋好眼瞓。入面有一隻兔仔，其實係月餅神偷。今晚由我做主持，我會由一點叫到六點，等大家輪流起身。天光之後，大家一齊搵出邊個偷咗月餅！", "Welcome to Mooncake Bandit! On the night of the Moon Festival, a group of sleepy rabbits guards the last mooncake. But one of the rabbits is secretly the Mooncake Bandit. I will be your host tonight. I will call the hours from one to six, and each of you wakes up at your own hour. At dawn, work together to find out who took the mooncake!"], "rule_roll": ["每隻兔仔都會偷偷擲一粒骰，擲到幾多點，就係你幾點鐘起身。記住你嘅點數，唔好話俾人知。", "Each rabbit secretly rolls one die. The number you roll is the hour you wake up. Remember your number, and keep it to yourself."], "rule_alone": ["如果叫到你個鐘，得你一隻兔仔起身，你可以偷睇另一隻兔仔嘅點數，睇完就閉返眼。", "If you are the only rabbit awake at your hour, you may peek at one other rabbit's number, then close your eyes again."], "rule_group": ["如果同一個鐘有幾隻兔仔一齊起身，大家只可以互相望吓，唔可以偷睇。", "If several rabbits wake at the same hour, you may only look at each other. Nobody may peek."], "rule_bandit": ["月餅神偷起身嗰陣，一定要偷走月餅，就算有其他兔仔睇住都要偷！", "When the Bandit wakes, they must steal the mooncake, even if other rabbits are watching!"], "rule_dawn": ["天光之後，大家自由傾偈。你可以講真話，亦可以講大話，但唔可以俾人睇你嘅身份或者點數。", "At dawn, everyone talks freely. You may tell the truth or you may lie, but you may never show anyone your role or your number."], "rule_vote": ["傾完之後，大家一齊指住你覺得係神偷嘅兔仔。最多人指嘅兔仔要揭身份。捉到神偷，兔仔就贏；捉唔到，神偷就贏。", "After the talk, everyone points at the rabbit they think is the Bandit at the same time. The rabbit with the most fingers shows their role. Catch the Bandit and the rabbits win. Miss, and the Bandit wins."], "rule_lookout": ["人多嘅時候，會有一隻把風兔。把風兔同神偷係同一隊，佢哋一開始已經知道對方係邊個。把風兔要幫神偷走甩。", "In bigger groups there is also a Lookout. The Lookout is on the Bandit's side, and the two of them know each other from the start. The Lookout helps the Bandit get away."], "rule_owl": ["夜更兔係好兔仔，佢會擲兩次，有兩個唔同嘅鐘數起身，所以見到嘅嘢多啲。", "The Night Owl is a good rabbit who rolls twice and wakes at two different hours, so they see more."], "rule_tie_revote": ["人少嘅時候，如果平票，平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次。再平票，就當冇人被捉。", "In small groups, if there is a tie, the tied rabbits sit out and everyone else points again, only at them. If it is still a tie, nobody is caught."], "rule_tie_all": ["人多嘅時候，如果平票，平票嘅兔仔全部都要揭身份，只要入面有神偷，兔仔就贏。", "In bigger groups, if there is a tie, all the tied rabbits show their roles. If the Bandit is among them, the rabbits win."], "setup": ["揀幾多個人玩，打埋大家嘅名，就可以開始。", "Choose how many are playing and type everyone's name, then we can begin."], "deal": ["而家派身份。每個人輪流攞 iPad，偷偷睇自己嘅身份，再擲骰。其他人望開啲，唔好偷睇！", "Now I will deal the roles. Take turns holding the iPad to see your role in secret, then roll your die. Everyone else, look away!"], "pass_next": ["請將 iPad 交俾下一位兔仔。", "Please pass the iPad to the next rabbit."], "pass_next2": ["好，傳落去俾下一位，記得遮住個畫面。", "Good. Pass it on to the next player, and keep the screen covered."], "reveal_tap": ["準備好就撳住張卡，睇你嘅身份。", "When you are ready, press and hold the card to see your role."], "roll_now": ["而家撳粒骰，擲你嘅起身鐘數。", "Now tap the die to roll your wake-up hour."], "remember": ["記住你嘅點數，然後撳收埋。", "Remember your number, then tap Hide."], "all_ready": ["全部兔仔都準備好。將 iPad 放返枱中間，月餅都喺度喇。", "Every rabbit is ready. Put the iPad back in the middle of the table. The mooncake is right here."], "owl_note": ["今局有一隻夜更兔，佢會喺兩個鐘數起身。", "There is a Night Owl this round, who wakes at two hours."], "lookout_note": ["今局有一隻把風兔，佢同神偷係同一隊。", "There is a Lookout this round, on the Bandit's side."], "ready_go": ["準備好就撳「開始天黑」。", "When you are ready, tap Start the night."], "night1": ["天黑喇。所有兔仔，閉埋眼，瞓覺。", "Night falls. All rabbits, close your eyes and go to sleep."], "night2": ["月光好靚，兔仔好眼瞓。大家閉埋眼，唔好偷望。", "The moon is bright and the rabbits are sleepy. Everyone, close your eyes. No peeking."], "night3": ["夜深喇，嘘……全部兔仔閉眼，靜靜哋瞓。", "It is late. Shh. All rabbits close your eyes and sleep quietly."], "night_tip": ["記住：叫到你個鐘數，先好擘大眼。", "Remember: open your eyes only when I call your hour."], "wake1": ["一點鐘。擲到一點嘅兔仔，擘大眼。", "One o'clock. Rabbits who rolled one, open your eyes."], "wake1b": ["噹噹噹，一點鐘到喇！一點嘅兔仔，起身睇吓。", "Ding ding ding, it is one o'clock! One o'clock rabbits, wake up and look around."], "sleep1": ["一點鐘過咗。一點嘅兔仔，閉返眼。", "One o'clock is over. One o'clock rabbits, close your eyes."], "wake2": ["兩點鐘。擲到兩點嘅兔仔，擘大眼。", "Two o'clock. Rabbits who rolled two, open your eyes."], "wake2b": ["噹噹噹，兩點鐘到喇！兩點嘅兔仔，起身睇吓。", "Ding ding ding, it is two o'clock! Two o'clock rabbits, wake up and look around."], "sleep2": ["兩點鐘過咗。兩點嘅兔仔，閉返眼。", "Two o'clock is over. Two o'clock rabbits, close your eyes."], "wake3": ["三點鐘。擲到三點嘅兔仔，擘大眼。", "Three o'clock. Rabbits who rolled three, open your eyes."], "wake3b": ["噹噹噹，三點鐘到喇！三點嘅兔仔，起身睇吓。", "Ding ding ding, it is three o'clock! Three o'clock rabbits, wake up and look around."], "sleep3": ["三點鐘過咗。三點嘅兔仔，閉返眼。", "Three o'clock is over. Three o'clock rabbits, close your eyes."], "wake4": ["四點鐘。擲到四點嘅兔仔，擘大眼。", "Four o'clock. Rabbits who rolled four, open your eyes."], "wake4b": ["噹噹噹，四點鐘到喇！四點嘅兔仔，起身睇吓。", "Ding ding ding, it is four o'clock! Four o'clock rabbits, wake up and look around."], "sleep4": ["四點鐘過咗。四點嘅兔仔，閉返眼。", "Four o'clock is over. Four o'clock rabbits, close your eyes."], "wake5": ["五點鐘。擲到五點嘅兔仔，擘大眼。", "Five o'clock. Rabbits who rolled five, open your eyes."], "wake5b": ["噹噹噹，五點鐘到喇！五點嘅兔仔，起身睇吓。", "Ding ding ding, it is five o'clock! Five o'clock rabbits, wake up and look around."], "sleep5": ["五點鐘過咗。五點嘅兔仔，閉返眼。", "Five o'clock is over. Five o'clock rabbits, close your eyes."], "wake6": ["六點鐘。擲到六點嘅兔仔，擘大眼。", "Six o'clock. Rabbits who rolled six, open your eyes."], "wake6b": ["噹噹噹，六點鐘到喇！六點嘅兔仔，起身睇吓。", "Ding ding ding, it is six o'clock! Six o'clock rabbits, wake up and look around."], "sleep6": ["六點鐘過咗。六點嘅兔仔，閉返眼。", "Six o'clock is over. Six o'clock rabbits, close your eyes."], "sleep_gen": ["時間到，閉返眼，瞓返落去。", "Time is up. Close your eyes and go back to sleep."], "five_left": ["仲有五秒。", "Five seconds left."], "night_end": ["六點鐘過咗……太陽就快出嚟。", "Six o'clock is over. The sun is about to rise."], "paused": ["暫停咗。準備好就撳繼續。", "Paused. Tap Continue when you are ready."], "dawn1": ["天光喇！所有兔仔擘大眼……咦，月餅唔見咗！", "Dawn! All rabbits, open your eyes. Oh no, the mooncake is gone!"], "dawn2": ["雞啼喇，大家起身！枱中間嗰個月餅，俾人偷咗！", "The rooster crows, everyone up! The mooncake in the middle has been stolen!"], "dawn3": ["早晨！月餅冇咗，神偷就喺你哋當中。", "Good morning! The mooncake is gone, and the Bandit is one of you."], "discuss": ["而家開始傾偈。講吓你幾點起身、見到啲乜。可以講大話，但唔准俾人睇身份。", "Start talking now. Say what hour you woke and what you saw. You may lie, but nobody may show their role."], "tip1": ["你係咪一個人起身？如果係，你偷睇咗邊個嘅點數？", "Were you awake alone? If so, whose number did you peek at?"], "tip2": ["有冇兔仔同你一齊起身？你見到佢哋做咩？", "Did anyone wake up with you? What did you see them do?"], "tip3": ["你起身嗰陣，月餅仲喺唔喺度？呢個好重要。", "When you woke up, was the mooncake still there? That matters a lot."], "tip4": ["留意吓，邊個講嘅鐘數同其他人對唔上。", "Listen for whose hour does not match what others say."], "tip5": ["神偷都要講自己幾點起身，佢會點樣講大話呢？", "The Bandit has to claim an hour too. How will they lie?"], "tip6": ["如果有兩隻兔仔講同一個鐘數，佢哋應該見過對方。", "If two rabbits claim the same hour, they should have seen each other."], "tip7": ["把風兔會幫神偷講大話，小心啲。", "The Lookout will lie for the Bandit. Be careful."], "time60": ["仲有一分鐘。", "One minute left."], "time30": ["仲有三十秒，準備決定。", "Thirty seconds left. Get ready to decide."], "time10": ["十秒！", "Ten seconds!"], "time_up": ["時間到！停一停。", "Time is up! Stop talking."], "more_time": ["好，加多一分鐘。", "Okay, one more minute."], "vote_ready": ["準備投票。聽到「指」，就一齊指住你覺得係神偷嘅兔仔。", "Get ready to vote. When you hear \"point\", everyone points at the rabbit you think is the Bandit."], "vote_321": ["三，二，一，指！", "Three, two, one, point!"], "vote_enter": ["數吓邊個最多手指，撳佢個名。平票就撳晒佢哋。", "Count who has the most fingers and tap their name. If it is a tie, tap all of them."], "tie_revote": ["平票！平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次。", "A tie! The tied rabbits sit out, and everyone else points again, only at them."], "tie_none": ["又係平票……冇結論，神偷趁亂走甩咗！", "Another tie. No decision, and the Bandit slips away in the confusion!"], "tie_all": ["平票！平票嘅兔仔，全部揭身份！", "A tie! All the tied rabbits show their roles!"], "reveal": ["揭曉身份……", "Revealing the role..."], "caught1": ["捉到喇！佢就係月餅神偷！", "Caught! That is the Mooncake Bandit!"], "caught2": ["冇錯，就係佢！月餅搵返喇！", "That is right, it was them! The mooncake is back!"], "innocent1": ["唔係佢！佢係無辜嘅兔仔。", "Not them! That rabbit is innocent."], "innocent2": ["哎呀，捉錯咗，佢只係一隻眼瞓兔。", "Oops, wrong rabbit. That was just a sleepy rabbit."], "caught_lookout": ["佢係把風兔！可惜神偷唔係佢。", "That is the Lookout! But it is not the Bandit."], "rabbits_win1": ["兔仔贏！月餅保住咗，大家一齊食月餅！", "The rabbits win! The mooncake is saved, so everyone gets a slice!"], "rabbits_win2": ["好兔仔大勝！神偷今晚冇月餅食。", "A big win for the good rabbits! No mooncake for the Bandit tonight."], "bandit_win1": ["神偷贏！月餅已經俾佢食咗！", "The Bandit wins! The mooncake has already been eaten!"], "bandit_win2": ["神偷走甩咗！大家再小心啲啦。", "The Bandit got away! Watch more closely next time."], "bandit_win_team": ["神偷同把風一齊贏！", "The Bandit and the Lookout win together!"], "who_bandit": ["今晚嘅神偷係……睇吓畫面。", "Tonight's Bandit was... look at the screen."], "score": ["分數已經加好。神偷走甩有兩分，其他贏家各一分。", "Scores are added. The Bandit gets two points for escaping, and every other winner gets one."], "again": ["再玩一局？撳「下一局」，我會重新派身份。", "Another round? Tap Next round and I will deal new roles."], "peek_hide": ["睇完記得撳收埋。", "When you have looked, tap Hide."], "host_intro": ["今局由真人做主持。主持拎住 iPad，照住畫面讀，或者等我幫你讀。", "A person is hosting this round. The host holds the iPad and reads from the screen, or lets me read for them."], "host_next": ["主持，準備好就撳下一個鐘。", "Host, tap Next hour when you are ready."], "small_mode": ["四至五個人玩：平票會再指一次，咁樣神偷同兔仔先夠公平。", "With four or five players, a tie leads to a second round of pointing, which keeps the Bandit and the rabbits even."], "big_mode": ["七至八個人玩：加多一隻把風兔，幫神偷遮掩。", "With seven or eight players, a Lookout joins to help cover for the Bandit."], "nm0": ["蓮蓉", "Lotus"], "nm1": ["豆沙", "Red Bean"], "nm2": ["蛋黃", "Yolk"], "nm3": ["五仁", "Five Nut"], "nm4": ["奶黃", "Custard"], "nm5": ["芝麻", "Sesame"], "nm6": ["椰絲", "Coconut"], "c_wake1": ["我一點起身。", "I woke up at one."], "c_also1": ["之後一點我又起身。", "Then I woke up again at one."], "c_val1": ["，佢係一點。", ", whose number was one."], "c_said1": ["話自己一點起身，", "says they woke at one,"], "c_seenat1": ["我一點見到", "At one I saw"], "c_but_said1": ["起身，但係佢話自己一點。", "awake, but they say it was one."], "c_peek_was1": ["佢明明係一點，", "Their number was really one,"], "c_wake2": ["我兩點起身。", "I woke up at two."], "c_also2": ["之後兩點我又起身。", "Then I woke up again at two."], "c_val2": ["，佢係兩點。", ", whose number was two."], "c_said2": ["話自己兩點起身，", "says they woke at two,"], "c_seenat2": ["我兩點見到", "At two I saw"], "c_but_said2": ["起身，但係佢話自己兩點。", "awake, but they say it was two."], "c_peek_was2": ["佢明明係兩點，", "Their number was really two,"], "c_wake3": ["我三點起身。", "I woke up at three."], "c_also3": ["之後三點我又起身。", "Then I woke up again at three."], "c_val3": ["，佢係三點。", ", whose number was three."], "c_said3": ["話自己三點起身，", "says they woke at three,"], "c_seenat3": ["我三點見到", "At three I saw"], "c_but_said3": ["起身，但係佢話自己三點。", "awake, but they say it was three."], "c_peek_was3": ["佢明明係三點，", "Their number was really three,"], "c_wake4": ["我四點起身。", "I woke up at four."], "c_also4": ["之後四點我又起身。", "Then I woke up again at four."], "c_val4": ["，佢係四點。", ", whose number was four."], "c_said4": ["話自己四點起身，", "says they woke at four,"], "c_seenat4": ["我四點見到", "At four I saw"], "c_but_said4": ["起身，但係佢話自己四點。", "awake, but they say it was four."], "c_peek_was4": ["佢明明係四點，", "Their number was really four,"], "c_wake5": ["我五點起身。", "I woke up at five."], "c_also5": ["之後五點我又起身。", "Then I woke up again at five."], "c_val5": ["，佢係五點。", ", whose number was five."], "c_said5": ["話自己五點起身，", "says they woke at five,"], "c_seenat5": ["我五點見到", "At five I saw"], "c_but_said5": ["起身，但係佢話自己五點。", "awake, but they say it was five."], "c_peek_was5": ["佢明明係五點，", "Their number was really five,"], "c_wake6": ["我六點起身。", "I woke up at six."], "c_also6": ["之後六點我又起身。", "Then I woke up again at six."], "c_val6": ["，佢係六點。", ", whose number was six."], "c_said6": ["話自己六點起身，", "says they woke at six,"], "c_seenat6": ["我六點見到", "At six I saw"], "c_but_said6": ["起身，但係佢話自己六點。", "awake, but they say it was six."], "c_peek_was6": ["佢明明係六點，", "Their number was really six,"], "c_alone": ["得我一個起身，", "I was the only one awake,"], "c_peek": ["我偷睇咗", "and I peeked at"], "c_nopeek": ["我太眼瞓，冇偷睇到。", "I was too sleepy to peek."], "c_with": ["同我一齊起身嘅有", "Awake with me were"], "c_cake_there": ["嗰陣月餅仲喺度。", "The mooncake was still there then."], "c_cake_gone": ["嗰陣月餅已經唔見咗！", "The mooncake was already gone by then!"], "c_saw": ["我親眼見到", "I saw with my own eyes:"], "c_saw2": ["偷走月餅！", "stole the mooncake!"], "c_but_absent": ["但係我嗰陣冇見到佢。", "but I did not see them then."], "c_peeked": ["我偷睇過", "I peeked at"], "c_lie": ["佢講大話！", "They are lying!"], "c_suspect": ["我覺得神偷係", "I think the Bandit is"], "c_hunch": ["我有啲懷疑", "I have a hunch about"], "c_noclue": ["我冇乜線索，聽吓大家點講先。", "I have no clues yet. Let me hear what everyone says."], "c_sleepy": ["我好眼瞓，唔太記得發生咩事。", "I was so sleepy, I do not remember much."], "c_defend": ["我信", "I trust"], "claim_prompt": ["天光報到：每位真人玩家撳自己個名，揀你話自己幾點起身。可以講真話，亦可以講大話。", "Morning check-in: each human player taps their name and picks the hour they say they woke. Tell the truth or lie."], "bots_talk": ["而家聽吓電腦兔仔點講。", "Now listen to what the computer rabbits say."], "bots_done": ["電腦兔仔講完喇，到你哋傾。", "The computer rabbits are done. Your turn to talk."], "bot_votes": ["電腦兔仔都指咗喇，睇吓畫面。", "The computer rabbits have pointed too. Look at the screen."], "count_votes": ["幫真人玩家數手指，每隻手指撳一下加一票。", "Count the human fingers: tap plus once for each finger."]};
+
+// 月餅神偷 Mooncake Bandit: game rules, no DOM. Works in the page and in Node tests.
+var MB = (function () {
+  var ROLE = { BANDIT: 'bandit', RABBIT: 'rabbit', OWL: 'owl', LOOKOUT: 'lookout' };
+
+  // Defaults by player count (see balance notes in the rules screen).
+  function defaultsFor(n) {
+    return {
+      lookout: n >= 7,            // bandit's partner for big groups
+      owl: false,                 // optional extra-info good rabbit
+      tie: n <= 5 ? 'revote' : 'all' // small groups: tied rabbits sit out and others point again
+    };
+  }
+
+  function randInt(rng, n) { return Math.floor(rng() * n); }
+  function shuffle(a, rng) { for (var i = a.length - 1; i > 0; i--) { var j = randInt(rng, i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function deal(n, opts, rng) {
+    if (n < 4 || n > 8) throw new Error('4-8 players');
+    rng = rng || Math.random;
+    var roles = [ROLE.BANDIT];
+    if (opts.lookout) roles.push(ROLE.LOOKOUT);
+    if (opts.owl) roles.push(ROLE.OWL);
+    while (roles.length < n) roles.push(ROLE.RABBIT);
+    return shuffle(roles, rng);
+  }
+
+  // hours: array per player of 1 or 2 different hours (owl gets 2)
+  function rollHours(role, rng) {
+    var a = 1 + randInt(rng, 6);
+    if (role !== ROLE.OWL) return [a];
+    var b; do { b = 1 + randInt(rng, 6); } while (b === a);
+    return [a, b].sort();
+  }
+
+  // isBot: optional array of booleans (computer rabbits); level 'easy' | 'hard'
+  function newRound(names, opts, rng, isBot, level) {
+    rng = rng || Math.random;
+    var n = names.length, roles = deal(n, opts, rng);
+    return {
+      v: 1, names: names.slice(), opts: JSON.parse(JSON.stringify(opts)),
+      isBot: isBot ? isBot.slice() : names.map(function () { return false; }), level: level || 'easy',
+      claims: names.map(function () { return null; }), talk: [], botVotes: null,
+      roles: roles, hours: roles.map(function () { return null; }), // filled at private roll
+      revealed: roles.map(function () { return false; }),
+      stolen: false, stolenAt: 0, hour: 0, peeks: [], phase: 'deal', dealIdx: 0,
+      votes: null, result: null
+    };
+  }
+
+  function setRoll(s, i, hours) { s.hours[i] = hours.slice(); }
+  function banditIndex(s) { return s.roles.indexOf(ROLE.BANDIT); }
+  function lookoutIndex(s) { return s.roles.indexOf(ROLE.LOOKOUT); }
+  function wakers(s, h) { var out = []; s.hours.forEach(function (hs, i) { if (hs && hs.indexOf(h) >= 0) out.push(i); }); return out; }
+  function lone(s, h) { var w = wakers(s, h); return w.length === 1 ? w[0] : -1; }
+
+  // tap on the mooncake during hour h: only the bandit's own hour counts
+  function tapMooncake(s, h) {
+    if (s.stolen) return false;
+    if (s.isBot && s.isBot[banditIndex(s)]) return false; // a computer bandit steals by itself
+    if (wakers(s, h).indexOf(banditIndex(s)) < 0) return false;
+    s.stolen = true; s.stolenAt = h; return true;
+  }
+  // end of hour h: the bandit always takes it at their hour
+  function endHour(s, h) {
+    var auto = false;
+    if (!s.stolen && s.hours[banditIndex(s)][0] === h) { s.stolen = true; s.stolenAt = h; auto = true; }
+    return auto;
+  }
+  function canPeek(s, h) { var i = lone(s, h); return i >= 0 && !s.peeks.some(function (p) { return p.h === h; }) ? i : -1; }
+  function peek(s, h, target) {
+    var w = canPeek(s, h);
+    if (w < 0 || target === w || target < 0 || target >= s.names.length) return null;
+    s.peeks.push({ h: h, by: w, target: target });
+    return s.hours[target].slice();
+  }
+
+  // accused: indices with the most fingers. stage 1 or 2 (revote)
+  // returns {kind:'revote', tied:[...]} | {kind:'done', accused:[...], caught:bool, none:bool}
+  function vote(s, accused, stage) {
+    accused = accused.filter(function (x, i, a) { return a.indexOf(x) === i; });
+    if (!accused.length) throw new Error('pick someone');
+    if (accused.length > 1 && s.opts.tie === 'revote') {
+      if (!stage || stage === 1) return { kind: 'revote', tied: accused };
+      return finish(s, [], true);
+    }
+    return finish(s, accused, false);
+  }
+  function finish(s, accused, none) {
+    var b = banditIndex(s), caught = accused.indexOf(b) >= 0;
+    var winners = [], points = s.names.map(function () { return 0; });
+    s.roles.forEach(function (r, i) {
+      var bad = r === ROLE.BANDIT || r === ROLE.LOOKOUT;
+      if (caught !== bad) { winners.push(i); points[i] = r === ROLE.BANDIT ? 2 : 1; }
+    });
+    s.result = { accused: accused, caught: caught, none: none, winners: winners, points: points };
+    s.phase = 'over';
+    return { kind: 'done', accused: accused, caught: caught, none: none, winners: winners, points: points };
+  }
+
+  return { ROLE: ROLE, defaultsFor: defaultsFor, deal: deal, rollHours: rollHours, newRound: newRound, setRoll: setRoll,
+    banditIndex: banditIndex, lookoutIndex: lookoutIndex, wakers: wakers, lone: lone, tapMooncake: tapMooncake,
+    endHour: endHour, canPeek: canPeek, peek: peek, vote: vote };
+})();
+if (typeof module !== 'undefined') module.exports = MB;
+
+// Computer rabbits for 月餅神偷: night actions, dawn claims, votes. Two levels: easy, hard.
+// Speech is a list of items: 'lineId' | {n: playerIndex}  (names spoken between clips)
+var MBBOT = (function () {
+  var NAMES = [['蓮蓉', 'Lotus'], ['豆沙', 'Red Bean'], ['蛋黃', 'Yolk'], ['五仁', 'Five Nut'], ['奶黃', 'Custard'], ['芝麻', 'Sesame'], ['椰絲', 'Coconut']];
+  function ri(rng, n) { return Math.floor(rng() * n); }
+  function pick(rng, a) { return a[ri(rng, a.length)]; }
+  function team(s, i) { return s.roles[i] === 'bandit' || s.roles[i] === 'lookout'; }
+
+  // ---- night: called at the start of each hour window ----
+  // returns {peek:{by,t}|null, steal: bandit index if a bot bandit steals now}
+  function night(s, h, rng) {
+    var out = { peek: null, steal: -1 };
+    var lone = MB.lone(s, h);
+    if (lone >= 0 && s.isBot[lone] && MB.canPeek(s, h) >= 0) {
+      var others = s.names.map(function (x, i) { return i; }).filter(function (i) { return i !== lone; });
+      if (s.level === 'hard' && !team(s, lone)) {
+        // look at someone not yet checked by me
+        var seen = s.peeks.filter(function (p) { return p.by === lone; }).map(function (p) { return p.target; });
+        var fresh = others.filter(function (i) { return seen.indexOf(i) < 0; }); if (fresh.length) others = fresh;
+      }
+      var t = pick(rng, others); MB.peek(s, h, t); out.peek = { by: lone, t: t };
+    }
+    var b = MB.banditIndex(s);
+    if (s.isBot[b] && !s.stolen && s.hours[b][0] === h) { s.stolen = true; s.stolenAt = h; out.steal = b; }
+    return out;
+  }
+
+  // what player i truly saw
+  function know(s, i) {
+    return s.hours[i].map(function (h) {
+      var w = MB.wakers(s, h).filter(function (j) { return j !== i; });
+      var pk = s.peeks.filter(function (p) { return p.by === i && p.h === h; })[0];
+      var cake = !s.stolenAt || s.stolenAt > h ? 'there' : s.stolenAt < h ? 'gone' : 'saw';
+      return { h: h, with: w, peek: pk ? { t: pk.target, v: s.hours[pk.target].slice() } : null, cake: cake };
+    });
+  }
+
+  function claimedHours(s, j) { var c = s.claims[j]; return c && c.h && c.h.length ? c.h : null; }
+
+  // suspicion scores from bot i's point of view, plus reasons (speech)
+  function evidence(s, i) {
+    var K = know(s, i), sc = s.names.map(function () { return 0; }), why = [];
+    var b = MB.banditIndex(s);
+    K.forEach(function (k) {
+      if (k.cake === 'saw' && b !== i) { sc[b] += 100; why.push({ j: b, sp: ['c_saw', { n: b }, 'c_saw2'] }); }
+    });
+    s.names.forEach(function (nm, j) {
+      if (j === i) return;
+      var ch = claimedHours(s, j);
+      if (!ch) { sc[j] += 0.5; return; }
+      K.forEach(function (k) {
+        var inW = k.with.indexOf(j) >= 0, claimsH = ch.indexOf(k.h) >= 0;
+        if (inW && !claimsH) { sc[j] += 3; why.push({ j: j, sp: ['c_seenat' + k.h, { n: j }, 'c_but_said' + ch[0]] }); }
+        if (!inW && claimsH) { sc[j] += 3; why.push({ j: j, sp: [{ n: j }, 'c_said' + k.h, 'c_but_absent'] }); }
+        if (k.peek && k.peek.t === j && !ch.some(function (x) { return k.peek.v.indexOf(x) >= 0; })) {
+          sc[j] += 4; why.push({ j: j, sp: ['c_peeked', { n: j }, 'c_peek_was' + k.peek.v[0], 'c_lie'] });
+        }
+        // the mooncake: there at hour k.h -> stolen later; gone -> earlier
+        if (k.cake === 'there' && ch.every(function (x) { return x <= k.h; })) sc[j] -= 1;
+        if (k.cake === 'there' && ch.some(function (x) { return x > k.h; })) sc[j] += 0.7;
+        if (k.cake === 'gone' && ch.some(function (x) { return x < k.h; })) sc[j] += 0.7;
+        if (k.cake === 'gone' && ch.every(function (x) { return x >= k.h; })) sc[j] -= 1;
+      });
+      // what other speakers said
+      (s.talk || []).forEach(function (t) {
+        if (t.i === i) return;
+        if (t.saw === j) sc[j] += t.i === j ? 0 : 2;
+        if (t.sus === j) sc[j] += 0.6;
+      });
+    });
+    return { sc: sc, why: why };
+  }
+
+  function topOf(sc, exclude, rng) {
+    var best = -1e9, idx = [];
+    sc.forEach(function (v, j) { if (exclude.indexOf(j) >= 0) return; if (v > best + 1e-9) { best = v; idx = [j]; } else if (Math.abs(v - best) < 1e-9) idx.push(j); });
+    return idx.length ? pick(rng, idx) : -1;
+  }
+
+  function hourSpeech(k, first, liarWith) {
+    var sp = [first ? 'c_wake' + k.h : 'c_also' + k.h];
+    var w = liarWith || k.with;
+    if (!w.length) {
+      sp.push('c_alone');
+      if (k.peek) sp.push('c_peek', { n: k.peek.t }, 'c_val' + k.peek.v[0]); else sp.push('c_nopeek');
+    } else { sp.push('c_with'); w.forEach(function (j, x) { if (x) sp.push({ p: 'comma' }); sp.push({ n: j }); }); sp.push({ p: 'dot' }); }
+    sp.push(k.cake === 'gone' ? 'c_cake_gone' : 'c_cake_there');
+    return sp;
+  }
+
+  // ---- dawn: bot i speaks. Records s.claims[i] and returns {i, sp, saw, sus}
+  function speak(s, i, rng) {
+    var role = s.roles[i], hard = s.level === 'hard', b = MB.banditIndex(s), L = MB.lookoutIndex(s);
+    var K = know(s, i), sp = [], rec = { i: i, sp: sp, saw: -1, sus: -1 };
+    if (role === 'bandit' || role === 'lookout') return speakTeam(s, i, rng, K, rec);
+    // good bot: tells the truth about its own night
+    K.forEach(function (k, x) { [].push.apply(sp, hourSpeech(k, x === 0)); });
+    s.claims[i] = { h: s.hours[i].slice() };
+    var ev = evidence(s, i);
+    var saw = K.some(function (k) { return k.cake === 'saw'; });
+    if (saw) { rec.saw = b; [].push.apply(sp, ['c_saw', { n: b }, 'c_saw2']); return rec; }
+    if (hard) {
+      ev.why.sort(function () { return rng() - 0.5; });
+      var said = 0;
+      ev.why.forEach(function (w) { if (said < 2 && w.sp[0] !== 'c_saw') { [].push.apply(sp, w.sp); said++; } });
+      var t = topOf(ev.sc, [i], rng);
+      if (t >= 0 && ev.sc[t] >= 2) { rec.sus = t; sp.push('c_suspect', { n: t }, { p: 'dot' }); } else sp.push('c_noclue');
+    } else {
+      if (rng() < 0.4) { var r = pick(rng, s.names.map(function (x, j) { return j; }).filter(function (j) { return j !== i; })); rec.sus = r; sp.push('c_hunch', { n: r }, { p: 'dot' }); }
+      else sp.push('c_noclue');
+    }
+    return rec;
+  }
+
+  function goodOnes(s) { return s.names.map(function (x, j) { return j; }).filter(function (j) { return !team(s, j); }); }
+
+  function speakTeam(s, i, rng, K, rec) {
+    var sp = rec.sp, hard = s.level === 'hard', b = MB.banditIndex(s), L = MB.lookoutIndex(s), mate = i === b ? L : b;
+    var witnesses = MB.wakers(s, s.hours[b][0]).filter(function (j) { return j !== b && !team(s, j); });
+    var accusers = (s.talk || []).filter(function (t) { return t.saw === b || t.sus === b; }).map(function (t) { return t.i; })
+      .concat(s.names.map(function (x, j) { return j; }).filter(function (j) { return !s.isBot[j] && s.accusedBy && s.accusedBy.indexOf(j) >= 0; }));
+    var good = goodOnes(s);
+    if (!hard) {
+      // easy: a quick, careless story
+      var hc = 1 + Math.floor(rng() * 6), others = s.names.map(function (x, j) { return j; }).filter(function (j) { return j !== i; });
+      var t = pick(rng, others);
+      sp.push('c_wake' + hc, 'c_alone', 'c_peek', { n: t }, 'c_val' + (1 + Math.floor(rng() * 6)), rng() < 0.5 ? 'c_cake_there' : 'c_cake_gone');
+      s.claims[i] = { h: [hc] };
+      var sus = pick(rng, good.filter(function (j) { return j !== i; }));
+      if (sus != null && rng() < 0.6) { rec.sus = sus; sp.push('c_hunch', { n: sus }, { p: 'dot' }); } else sp.push('c_sleepy');
+      return rec;
+    }
+    // hard
+    var k0 = K[0];
+    var hideMate = function (w) { return w.filter(function (j) { return j !== mate; }); };
+    if (i === b && witnesses.length >= 2) {
+      // too many eyes at my hour: claim a quiet hour nobody can check
+      var used = {}; s.names.forEach(function (x, j) { var c = claimedHours(s, j); if (c) c.forEach(function (h) { used[h] = 1; }); });
+      s.names.forEach(function (x, j) { if (s.isBot[j] && j !== i) s.hours[j].forEach(function (h) { used[h] = 1; }); });
+      var free = [1, 2, 3, 4, 5, 6].filter(function (h) { return !used[h]; });
+      var hc2 = free.length ? pick(rng, free) : pick(rng, [1, 2, 3, 4, 5, 6]);
+      sp.push('c_wake' + hc2, 'c_alone', 'c_nopeek', s.stolenAt < hc2 ? 'c_cake_gone' : 'c_cake_there');
+      s.claims[i] = { h: [hc2] };
+      var tgt = topOf(blame(s, i, rng), [i, mate], rng); if (tgt >= 0) { rec.sus = tgt; sp.push('c_suspect', { n: tgt }, { p: 'dot' }); }
+      return rec;
+    }
+    // tell the true hour (others may have seen me) but hide my partner and turn the blame
+    [].push.apply(sp, hourSpeech({ h: k0.h, with: hideMate(k0.with), peek: k0.peek, cake: k0.cake === 'saw' ? 'there' : k0.cake }, true));
+    s.claims[i] = { h: s.hours[i].slice() };
+    if (i === b && witnesses.length === 1) { rec.saw = witnesses[0]; sp.push('c_saw', { n: witnesses[0] }, 'c_saw2'); return rec; }
+    if (i === L && accusers.length) { var a = pick(rng, accusers); rec.sus = a; sp.push('c_defend', { n: b }, { p: 'dot' }, 'c_suspect', { n: a }, { p: 'dot' }); return rec; }
+    var tg = topOf(blame(s, i, rng), [i, mate], rng);
+    if (tg >= 0) { rec.sus = tg; sp.push('c_suspect', { n: tg }, { p: 'dot' }); } else sp.push('c_noclue');
+    return rec;
+  }
+  // who is easiest to blame: whoever good bots already doubt, else someone with no claim
+  function blame(s, i, rng) {
+    var sc = s.names.map(function (x, j) { return rng() * 0.3; });
+    (s.talk || []).forEach(function (t) { if (t.sus >= 0) sc[t.sus] += 1; if (t.saw >= 0) sc[t.saw] += 1.5; });
+    s.names.forEach(function (x, j) { if (!claimedHours(s, j)) sc[j] += 0.8; if (team(s, j)) sc[j] = -1e6; });
+    return sc;
+  }
+
+  // ---- vote: returns target index for bot i; allowed = list of indices it may point at (revote) ----
+  function vote(s, i, rng, allowed) {
+    var all = s.names.map(function (x, j) { return j; }).filter(function (j) { return j !== i; });
+    var ok = allowed ? all.filter(function (j) { return allowed.indexOf(j) >= 0; }) : all;
+    if (!ok.length) return -1;
+    var excl = all.filter(function (j) { return ok.indexOf(j) < 0; }).concat([i]);
+    var hard = s.level === 'hard', b = MB.banditIndex(s), mate;
+    if (team(s, i)) {
+      mate = i === b ? MB.lookoutIndex(s) : b;
+      var cand = ok.filter(function (j) { return j !== mate; }); if (!cand.length) cand = ok;
+      if (!hard) return pick(rng, cand);
+      var sc = blame(s, i, rng); if (mate >= 0) sc[mate] = -1e6;
+      var my = (s.talk || []).filter(function (t) { return t.i === i; })[0];
+      if (my && my.sus >= 0 && cand.indexOf(my.sus) >= 0) return my.sus;
+      return topOf(sc, excl.concat(mate >= 0 ? [mate] : []), rng);
+    }
+    var K = know(s, i);
+    if (K.some(function (k) { return k.cake === 'saw'; }) && ok.indexOf(b) >= 0) return b;
+    if (!hard) {
+      var loud = {}; (s.talk || []).forEach(function (t) { if (t.saw >= 0) loud[t.saw] = (loud[t.saw] || 0) + 2; if (t.sus >= 0) loud[t.sus] = (loud[t.sus] || 0) + 1; });
+      var lk = ok.filter(function (j) { return loud[j]; });
+      return lk.length && rng() < 0.5 ? lk.sort(function (a, c) { return loud[c] - loud[a]; })[0] : pick(rng, ok);
+    }
+    return topOf(evidence(s, i).sc, excl, rng);
+  }
+
+  function botName(k) { return NAMES[k % NAMES.length]; }
+  return { NAMES: NAMES, botName: botName, night: night, know: know, speak: speak, vote: vote, evidence: evidence };
+})();
+if (typeof module !== 'undefined') module.exports = MBBOT;
+
+// Original SVG art for 月餅神偷 (drawn for this game).
+var ART = (function () {
+  var FUR = { rabbit: '#f4efe6', bandit: '#cfc6d8', owl: '#e8dcc6', lookout: '#d9e4ee' };
+
+  function mooncake(size) {
+    var petals = '';
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI / 8, x = 60 + Math.cos(a) * 48, y = 60 + Math.sin(a) * 48;
+      petals += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#c9852f"/>';
+    }
+    return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      '<ellipse cx="60" cy="108" rx="44" ry="7" fill="#0004"/>' + petals +
+      '<circle cx="60" cy="60" r="48" fill="#d9963b"/>' +
+      '<circle cx="60" cy="60" r="40" fill="#e7aa4e" stroke="#b8732a" stroke-width="2.5"/>' +
+      '<circle cx="60" cy="60" r="30" fill="none" stroke="#c07b30" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '<g fill="#b8732a">' + [0, 1, 2, 3].map(function (k) { return '<ellipse cx="60" cy="38" rx="5" ry="9" transform="rotate(' + (k * 90 + 45) + ' 60 60)"/>'; }).join('') + '</g>' +
+      '<text x="60" y="71" text-anchor="middle" font-size="30" font-weight="700" fill="#8f5418" font-family="PingFang HK, Heiti TC, sans-serif">月</text>' +
+      '<ellipse cx="44" cy="34" rx="12" ry="5" fill="#fff5" transform="rotate(-30 44 34)"/></svg>';
+  }
+
+  function plate(size) {
+    return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      '<ellipse cx="60" cy="70" rx="54" ry="30" fill="#e9eef5"/><ellipse cx="60" cy="68" rx="40" ry="20" fill="#cfd8e3"/>' +
+      '<circle cx="48" cy="66" r="2.4" fill="#c9852f"/><circle cx="66" cy="72" r="1.8" fill="#c9852f"/><circle cx="74" cy="63" r="2.2" fill="#d9963b"/>' +
+      '<circle cx="55" cy="74" r="1.5" fill="#d9963b"/></svg>';
+  }
+
+  // role: rabbit | bandit | owl | lookout ; sleepy: closed eyes
+  function rabbit(role, size, sleepy) {
+    var fur = FUR[role] || FUR.rabbit, eyes, extra = '', hat = '';
+    if (sleepy) eyes = '<path d="M38 66 q6 5 12 0 M70 66 q6 5 12 0" stroke="#3b3346" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    else eyes = '<circle cx="44" cy="65" r="5" fill="#2b2433"/><circle cx="76" cy="65" r="5" fill="#2b2433"/><circle cx="46" cy="63" r="1.6" fill="#fff"/><circle cx="78" cy="63" r="1.6" fill="#fff"/>';
+    if (role === 'bandit') {
+      extra = '<path d="M26 58 q34 -12 68 0 l-2 16 q-32 -6 -64 0 z" fill="#2b2433"/>' +
+        '<circle cx="44" cy="65" r="5.5" fill="#fff"/><circle cx="76" cy="65" r="5.5" fill="#fff"/><circle cx="45" cy="66" r="3" fill="#2b2433"/><circle cx="77" cy="66" r="3" fill="#2b2433"/>' +
+        '<path d="M94 60 l14 -6 M94 66 l14 4" stroke="#2b2433" stroke-width="4" stroke-linecap="round"/>';
+      eyes = '';
+    } else if (role === 'owl') {
+      hat = '<path d="M30 36 q30 -40 62 -4 q-30 -8 -62 4 z" fill="#3d5a99"/><circle cx="96" cy="30" r="6" fill="#f2d16b"/>' +
+        '<path d="M30 36 q30 -10 62 -4" stroke="#f2d16b" stroke-width="3" fill="none"/>';
+      if (!sleepy) eyes = '<circle cx="44" cy="65" r="9" fill="#fff" stroke="#c9a347" stroke-width="2"/><circle cx="76" cy="65" r="9" fill="#fff" stroke="#c9a347" stroke-width="2"/><circle cx="44" cy="66" r="4.5" fill="#2b2433"/><circle cx="76" cy="66" r="4.5" fill="#2b2433"/>';
+    } else if (role === 'lookout') {
+      extra = '<path d="M30 92 q30 12 60 0 l-4 10 q-26 8 -52 0 z" fill="#c8402e"/><rect x="82" y="86" width="9" height="20" rx="3" fill="#c8402e"/>';
+    }
+    var ears = role === 'owl' ? '' :
+      '<ellipse cx="42" cy="22" rx="10" ry="26" fill="' + fur + '" stroke="#9a8f86" stroke-width="2" transform="rotate(-10 42 22)"/>' +
+      '<ellipse cx="42" cy="24" rx="5" ry="18" fill="#f6b9c4" transform="rotate(-10 42 24)"/>' +
+      '<ellipse cx="78" cy="22" rx="10" ry="26" fill="' + fur + '" stroke="#9a8f86" stroke-width="2" transform="rotate(10 78 22)"/>' +
+      '<ellipse cx="78" cy="24" rx="5" ry="18" fill="#f6b9c4" transform="rotate(10 78 24)"/>';
+    if (role === 'owl') ears = '<ellipse cx="44" cy="30" rx="9" ry="16" fill="' + fur + '" stroke="#9a8f86" stroke-width="2" transform="rotate(-28 44 30)"/>' +
+      '<ellipse cx="76" cy="30" rx="9" ry="16" fill="' + fur + '" stroke="#9a8f86" stroke-width="2" transform="rotate(28 76 30)"/>';
+    return '<svg viewBox="0 -8 120 128" width="' + size + '" height="' + size + '" aria-hidden="true">' + ears +
+      '<ellipse cx="60" cy="72" rx="38" ry="34" fill="' + fur + '" stroke="#9a8f86" stroke-width="2"/>' +
+      '<ellipse cx="34" cy="80" rx="7" ry="4" fill="#f6b9c4" opacity=".7"/><ellipse cx="86" cy="80" rx="7" ry="4" fill="#f6b9c4" opacity=".7"/>' +
+      eyes + extra + hat +
+      '<path d="M56 78 q4 4 8 0 l-4 4 z" fill="#e2788b"/><path d="M60 82 q-6 8 -12 4 M60 82 q6 8 12 4" stroke="#7a6a64" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      (sleepy && role !== 'owl' ? '<text x="98" y="30" font-size="18" fill="#c9d4ff" font-weight="700">z</text><text x="108" y="16" font-size="13" fill="#c9d4ff" font-weight="700">z</text>' : '') +
+      '</svg>';
+  }
+
+  function scene(w) {
+    var stars = '';
+    var pts = [[20, 20], [60, 40], [110, 14], [170, 30], [230, 12], [270, 44], [300, 22], [40, 70], [250, 80], [140, 60]];
+    pts.forEach(function (p, i) { stars += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 1.4 : 2.2) + '" fill="#fff8d6"/>'; });
+    return '<svg viewBox="0 0 320 170" width="' + w + '" aria-hidden="true">' + stars +
+      '<circle cx="250" cy="56" r="34" fill="#fff3c2"/><circle cx="238" cy="48" r="6" fill="#f1e2a6"/><circle cx="262" cy="66" r="4" fill="#f1e2a6"/>' +
+      '<g transform="translate(26 30)"><path d="M18 0 v8" stroke="#7a5230" stroke-width="2"/><ellipse cx="18" cy="26" rx="16" ry="18" fill="#e0413a"/><rect x="11" y="6" width="14" height="4" fill="#f2c94c"/><rect x="11" y="42" width="14" height="4" fill="#f2c94c"/><path d="M18 46 v10" stroke="#f2c94c" stroke-width="2"/></g>' +
+      '<g transform="translate(70 46) scale(.75)"><path d="M18 0 v8" stroke="#7a5230" stroke-width="2"/><ellipse cx="18" cy="26" rx="16" ry="18" fill="#f2a23a"/><rect x="11" y="6" width="14" height="4" fill="#f2c94c"/><rect x="11" y="42" width="14" height="4" fill="#f2c94c"/></g>' +
+      '<path d="M0 150 q160 -40 320 0 v20 h-320 z" fill="#2c3a63"/>' +
+      '<g transform="translate(40 92) scale(.55)">' + inner(rabbit('rabbit', 120, true)) + '</g>' +
+      '<g transform="translate(206 92) scale(.55)">' + inner(rabbit('rabbit', 120, true)) + '</g>' +
+      '<g transform="translate(250 100) scale(.45)">' + inner(rabbit('owl', 120, true)) + '</g>' +
+      '<g transform="translate(126 96) scale(.6)">' + inner(mooncake(120)) + '</g>' +
+      '<g transform="translate(92 86) scale(.5)">' + inner(rabbit('bandit', 120, false)) + '</g>' +
+      '</svg>';
+  }
+  function inner(svg) { return svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''); }
+
+  function die(v, size) {
+    var P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+      5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] };
+    var dots = (P[v] || []).map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="' + (v === 1 || v === 4 ? '#d62828' : '#222') + '"/>'; }).join('');
+    return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="20" fill="#fffdf7" stroke="#c9a347" stroke-width="4"/>' + dots + '</svg>';
+  }
+
+  return { mooncake: mooncake, plate: plate, rabbit: rabbit, scene: scene, die: die };
+})();
+if (typeof module !== 'undefined') module.exports = ART;
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var R = MB.ROLE;
+  var PREFS = 'mooncake-bandit-prefs-v1', SAVE = 'mooncake-bandit-save-v1', SCORES = 'mooncake-bandit-scores-v1';
+  var prefs = { n: 5, bots: 0, level: 'easy', names: [], host: 'app', wake: 8, talk: 3, lang: 'yue', mute: false, lookout: null, owl: null, tie: null };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS) || '{}')); } catch (e) {}
+  function savePrefs() { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} }
+  var st = null; // round state
+  function saveGame() { try { if (st && st.phase !== 'over') localStorage.setItem(SAVE, JSON.stringify(st)); else localStorage.removeItem(SAVE); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var HZ = ['', '一', '兩', '三', '四', '五', '六'];
+  var ROLE_TXT = {
+    bandit: ['月餅神偷', 'Mooncake Bandit', '你係神偷！叫到你個鐘數就擘眼，撳枱中間個月餅偷走佢（有人望住都要偷）。得你一個起身仲可以偷睇。天光之後扮無辜，唔好俾人捉到。',
+      'You are the Bandit! At your hour, open your eyes and tap the mooncake to steal it, even if others are watching. If you are alone you may also peek. At dawn, act innocent and do not get caught.'],
+    rabbit: ['眼瞓兔', 'Sleepy Rabbit', '你係好兔仔。叫到你個鐘數就擘眼。得你一個起身，可以偷睇一個人嘅點數；幾個一齊起身就只可以互相望。天光幫大家捉神偷。',
+      'You are a good rabbit. Open your eyes at your hour. Alone, you may peek at one player\'s number. With others, you may only look at each other. At dawn, help catch the Bandit.'],
+    owl: ['夜更兔', 'Night Owl', '你係好兔仔，不過你有兩個起身鐘數，見到嘅嘢多啲。每個鐘都照普通兔仔咁做。',
+      'You are a good rabbit with two wake-up hours, so you see more. At each of your hours, act like a normal rabbit.'],
+    lookout: ['把風兔', 'Lookout', '你同神偷同一隊！你知道邊個係神偷。叫到你個鐘數照常起身，天光幫神偷講大話、遮掩，等佢走甩。',
+      'You are on the Bandit\'s side, and you know who the Bandit is. Wake at your hour as usual. At dawn, lie and cover for the Bandit so they get away.']
+  };
+  function total() { return prefs.n + (prefs.bots || 0); }
+  function opts() {
+    var d = MB.defaultsFor(Math.max(4, Math.min(8, total())));
+    return { lookout: prefs.lookout == null ? d.lookout : prefs.lookout, owl: prefs.owl == null ? d.owl : prefs.owl, tie: prefs.tie || d.tie,
+      host: prefs.host, wake: +prefs.wake || 8, talk: +prefs.talk || 3 };
+  }
+
+  // ---------- screens ----------
+  var cur = 'home';
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    cur = id; document.body.dataset.screen = id;
+    $('topbar').style.display = id === 'night' ? 'none' : '';
+  }
+  var toastT = 0;
+  function toast(t) { var el = $('toast'); el.innerHTML = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 2200); }
+
+  // ---------- voice ----------
+  var LINES = MB_LINES, clips = null, clipAudio = null, voices = [];
+  function voiceLangs() { if (prefs.mute || prefs.lang === 'off') return []; return prefs.lang === 'both' ? ['yue', 'en'] : [prefs.lang === 'en' ? 'en' : 'yue']; }
+  function loadVoices() { try { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
+  if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  function pickVoice(lang) {
+    var re = lang === 'yue' ? [/zh[-_]HK/i, /yue/i] : [/en[-_]GB/i, /en[-_]AU/i, /en[-_]US/i, /^en/i];
+    for (var r = 0; r < re.length; r++) { var v = voices.filter(function (x) { return re[r].test(x.lang); }); if (v.length) return v.filter(function (x) { return /premium|enhanced|neural/i.test(x.name); })[0] || v[0]; }
+    return null;
+  }
+  try { fetch('voice/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { clips = j; }).catch(function () {}); } catch (e) {}
+  function hasClip(lang, id) { var c = clips && clips[lang]; if (!c) return false; return Array.isArray(c) ? c.indexOf(id) >= 0 : !!c[id]; }
+  function clipUrl(lang, id) { var c = clips[lang], v = Array.isArray(c) ? '' : c[id]; return 'voice/' + lang + '/' + id + '.mp3' + (typeof v === 'number' ? '?v=' + v : ''); }
+  var sayToken = 0;
+  function stopVoice() { sayToken++; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (clipAudio) { try { clipAudio.pause(); } catch (e) {} } }
+  function botKey(i) { if (!st || !st.isBot[i]) return null; var k = -1; MBBOT.NAMES.forEach(function (x, j) { if (x[0] === st.names[i]) k = j; }); return k >= 0 ? 'nm' + k : null; }
+  function playOne(lang, id, tok) {
+    if (id && typeof id === 'object' && id.p) return Promise.resolve();
+    if (id && typeof id === 'object' && id.n != null) { var bk = botKey(id.n); return bk ? playOne(lang, bk, tok) : playOne(lang, { t: st.names[id.n] }, tok); }
+    return new Promise(function (res) {
+      if (tok !== sayToken) return res();
+      var raw = typeof id === 'object' && id ? id.t : null;
+      var text = raw || (LINES[id] && LINES[id][lang === 'yue' ? 0 : 1]); if (!text) return res();
+      var guard = setTimeout(res, 4000 + text.length * (lang === 'yue' ? 260 : 90)); // never hang the game
+      var done = function () { clearTimeout(guard); res(); };
+      if (!raw && hasClip(lang, id)) {
+        if (!clipAudio) clipAudio = new Audio();
+        clipAudio.onended = done; clipAudio.onerror = function () { tts(); };
+        clipAudio.src = clipUrl(lang, id);
+        clipAudio.play().catch(function () { tts(); });
+        return;
+      }
+      tts();
+      function tts() {
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { clearTimeout(guard); setTimeout(res, 300); return; }
+        var u = new SpeechSynthesisUtterance(text); u.lang = lang === 'yue' ? 'zh-HK' : 'en-GB';
+        var v = pickVoice(lang); if (v) u.voice = v;
+        u.onend = done; u.onerror = done;
+        try { speechSynthesis.speak(u); } catch (e) { done(); }
+      }
+    });
+  }
+  // say(ids) -> Promise resolved when finished (or right away when voice is off)
+  function say(ids, keep) {
+    if (typeof ids === 'string') ids = [ids];
+    if (!keep) stopVoice();
+    var tok = sayToken, langs = voiceLangs(), p = Promise.resolve();
+    if (window.__MB_TEST) { window.__said = (window.__said || []).concat(ids.filter(function (x) { return typeof x === 'string'; })); if (!window.__MB_REALSAY) return p; }
+    langs.forEach(function (lang) { ids.forEach(function (id) { p = p.then(function () { return playOne(lang, id, tok); }); }); });
+    return p;
+  }
+  var unlocked = false;
+  function unlockAudio() {
+    if (unlocked) return; unlocked = true;
+    try { if (window.speechSynthesis) { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+    try { if (!clipAudio) clipAudio = new Audio(); } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockAudio, { once: false, passive: true });
+  function speechText(items, li) {
+    return items.map(function (x) {
+      if (typeof x === 'object' && x.p) return x.p === 'dot' ? (li === 0 ? '。' : '.') : (li === 0 ? '、' : ',');
+      if (typeof x === 'object') return (st.isBot[x.n] && li === 1 ? MBBOT.NAMES.filter(function (b) { return b[0] === st.names[x.n]; }).map(function (b) { return b[1]; })[0] : st.names[x.n]) || st.names[x.n];
+      return LINES[x] ? LINES[x][li] : '';
+    }).join(li === 0 ? '' : ' ').replace(/ ([,.!])/g, '$1');
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function updVoiceBtn() { $('voiceBtn').textContent = prefs.mute || prefs.lang === 'off' ? '🔇' : '🔊'; }
+  $('voiceBtn').onclick = function () { if (prefs.lang === 'off') { prefs.lang = 'yue'; prefs.mute = false; } else prefs.mute = !prefs.mute; savePrefs(); updVoiceBtn(); if (prefs.mute) stopVoice(); else toast('語音開咗 Voice on'); };
+
+  // ---------- timing helpers (pause aware) ----------
+  var paused = false, runId = 0;
+  var T = window.__MB_TEST ? 0.02 : 1; // tests run the clock fast
+  function wait(sec, rid, onTick) {
+    return new Promise(function (res) {
+      var left = sec * 1000, last = Date.now();
+      (function tick() {
+        if (rid !== runId) return; // abandoned
+        var now = Date.now(), dt = (now - last) / T; last = now;
+        if (!paused) left -= dt;
+        if (onTick) onTick(Math.max(0, left / 1000));
+        if (left <= 0) return res();
+        setTimeout(tick, 50);
+      })();
+    });
+  }
+  function waitResume(rid) { return new Promise(function (res) { (function chk() { if (rid !== runId) return; if (!paused) return res(); setTimeout(chk, 120); })(); }); }
+
+  // ---------- wake lock ----------
+  var wakeLock = null;
+  function keepAwake(on) {
+    try {
+      if (on && navigator.wakeLock && !wakeLock) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; l.addEventListener('release', function () { wakeLock = null; }); }).catch(function () {});
+      if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && (cur === 'night' || cur === 'dawn')) keepAwake(true); });
+
+  // ---------- home ----------
+  $('homeArt').innerHTML = ART.scene(Math.min(520, window.innerWidth - 40));
+  $('readyArt').innerHTML = ART.mooncake(150);
+  function refreshHome() { var has = false; try { has = !!localStorage.getItem(SAVE); } catch (e) {} $('resumeBtn').hidden = !has; }
+  $('newBtn').onclick = function () { unlockAudio(); openSetup(); };
+  $('resumeBtn').onclick = function () {
+    unlockAudio();
+    try { st = JSON.parse(localStorage.getItem(SAVE)); } catch (e) { st = null; }
+    if (!st) return refreshHome();
+    if (st.phase === 'deal') return showDeal();
+    if (st.phase === 'ready') return showReady();
+    if (st.phase === 'night') { if (st.opts.host === 'human') return showHostHour(); paused = true; return startNight(true); }
+    if (st.phase === 'dawn') return startDawn();
+    if (st.phase === 'vote') return startVote();
+    showHome();
+  };
+  function showHome() { runId++; paused = false; stopVoice(); keepAwake(false); refreshHome(); show('home'); }
+
+  // ---------- setup ----------
+  function openSetup() {
+    var cc = $('countChips'); cc.innerHTML = '';
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
+      var b = document.createElement('button'); b.className = 'chip'; b.textContent = n + ' 人'; b.dataset.n = n;
+      b.onclick = function () { readNames(); prefs.n = n; fitBots(); resetRoleDefaults(); fillSetup(); };
+      cc.appendChild(b);
+    });
+    var bc = $('botChips'); bc.innerHTML = '';
+    [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (n) {
+      var b = document.createElement('button'); b.className = 'chip'; b.textContent = n; b.dataset.b = n;
+      b.onclick = function () { readNames(); prefs.bots = n; if (total() > 8) prefs.n = 8 - n; resetRoleDefaults(); fillSetup(); };
+      bc.appendChild(b);
+    });
+    document.querySelectorAll('#levelChips .chip').forEach(function (b) { b.onclick = function () { prefs.level = b.dataset.level; fillSetup(); }; });
+    document.querySelectorAll('#hostChips .chip').forEach(function (b) { b.onclick = function () { prefs.host = b.dataset.host; fillSetup(); }; });
+    fillSetup(); show('setup'); say('setup');
+  }
+  function fitBots() { if (total() > 8) prefs.bots = 8 - prefs.n; if (total() < 4) prefs.bots = 4 - prefs.n; }
+  function resetRoleDefaults() { prefs.lookout = null; prefs.owl = null; prefs.tie = null; }
+  function readNames() {
+    document.querySelectorAll('#nameBox input').forEach(function (inp, i) { prefs.names[i] = inp.value.trim(); });
+  }
+  function fillSetup() {
+    fitBots();
+    var o = opts(), n = prefs.n;
+    document.querySelectorAll('#countChips .chip').forEach(function (b) { b.classList.toggle('sel', +b.dataset.n === n); });
+    document.querySelectorAll('#botChips .chip').forEach(function (b) { var k = +b.dataset.b; b.classList.toggle('sel', k === prefs.bots); b.disabled = n + k < 4 || n + k > 8; });
+    document.querySelectorAll('#levelChips .chip').forEach(function (b) { b.classList.toggle('sel', b.dataset.level === prefs.level); });
+    $('levelRow').hidden = !prefs.bots;
+    document.querySelectorAll('#hostChips .chip').forEach(function (b) { b.classList.toggle('sel', b.dataset.host === prefs.host); });
+    var box = $('nameBox'); box.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 10; inp.placeholder = '玩家 ' + (i + 1) + ' Player ' + (i + 1);
+      inp.value = prefs.names[i] || ''; box.appendChild(inp);
+    }
+    $('optWake').value = String(o.wake); $('optTalk').value = String(o.talk);
+    $('optLookout').checked = o.lookout; $('optOwl').checked = o.owl; $('optTie').value = o.tie; $('optLang').value = prefs.lang;
+    $('hostNote').textContent = prefs.host === 'human'
+      ? '主持唔落場：主持拎住 iPad，畫面會話佢知每個鐘邊個起身、邊個可以偷睇。玩家用枱上一件細嘢扮月餅。 The host does not play and reads the script on screen.'
+      : 'iPad 放枱中間，自動叫鐘、計時。神偷撳畫面個月餅偷走佢。 The iPad sits in the middle, calls the hours and keeps time.';
+    $('sizeNote').innerHTML = sizeNote(total(), o);
+    $('setupErr').textContent = '';
+  }
+  function sizeNote(n, o) {
+    var parts = [];
+    var good = n - 1 - (o.lookout ? 1 : 0);
+    parts.push('一共 <b>' + n + ' 隻兔仔</b>' + (prefs.bots ? '（' + prefs.bots + ' 隻電腦，' + (prefs.level === 'hard' ? '進階' : '簡單') + '）' : '') + '。');
+    parts.push('今局：<b>1 神偷</b>' + (o.lookout ? ' + <b>1 把風兔</b>' : '') + ' 對 <b>' + good + ' 隻好兔仔</b>' + (o.owl ? '（入面 1 隻夜更兔）' : '') + '。');
+    if (n <= 5) parts.push('人少，捉錯人好易變成平票大家一齊揭，所以預設<b>平票再指一次</b>，再平就當神偷走甩。咁樣神偷同兔仔差唔多一半一半。');
+    else if (n === 6) parts.push('六人係標準玩法：平票全部揭。想神偷難啲，可以加夜更兔；想神偷易啲，可以加把風兔。');
+    else parts.push('人多，神偷起身時有人望住嘅機會大（約七成），所以預設<b>加把風兔</b>幫神偷講大話。');
+    return parts.join(' ') + '<br><span class="en">Defaults are tuned for this group size; you can change them.</span>';
+  }
+  ['optLookout', 'optOwl'].forEach(function (id) { $(id).onchange = function () { prefs[id === 'optLookout' ? 'lookout' : 'owl'] = $(id).checked; $('sizeNote').innerHTML = sizeNote(total(), opts()); }; });
+  $('optTie').onchange = function () { prefs.tie = $('optTie').value; };
+  $('optWake').onchange = function () { prefs.wake = +$('optWake').value; };
+  $('optTalk').onchange = function () { prefs.talk = +$('optTalk').value; };
+  $('optLang').onchange = function () { prefs.lang = $('optLang').value; prefs.mute = false; updVoiceBtn(); };
+  $('setupBack').onclick = function () { readNames(); savePrefs(); showHome(); };
+  $('setupGo').onclick = function () {
+    readNames();
+    var names = []; for (var i = 0; i < prefs.n; i++) names.push(prefs.names[i] || ('玩家' + (i + 1)));
+    for (var k = 0; k < prefs.bots; k++) names.push(MBBOT.NAMES[k][0]);
+    var low = names.map(function (x) { return x.toLowerCase(); });
+    if (total() < 4 || total() > 8) { $('setupErr').textContent = '一共要 4 至 8 隻兔仔。 You need 4 to 8 rabbits in all.'; return; }
+    if (low.some(function (x, i) { return low.indexOf(x) !== i; })) { $('setupErr').textContent = '有兩個玩家同名（電腦兔仔叫蓮蓉、豆沙、蛋黃⋯），改一改先。 Two players have the same name.'; return; }
+    var o = opts();
+    if (o.lookout && o.owl && total() < 6) { $('setupErr').textContent = '5 人或以下唔可以同時有把風兔同夜更兔。 Too many special roles for this size.'; return; }
+    savePrefs(); newRound(names, names.map(function (x, i) { return i >= prefs.n; }), prefs.level);
+  };
+  function newRound(names, isBot, level) {
+    st = MB.newRound(names, opts(), rand, isBot, level);
+    st.humans = isBot.filter(function (b) { return !b; }).length;
+    st.isBot.forEach(function (b, i) { if (b) MB.setRoll(st, i, forcedRoll(i) || MB.rollHours(st.roles[i], rand)); });
+    st.phase = 'deal'; st.dealIdx = 0; saveGame(); showDeal(true);
+  }
+  function rand() { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+
+  // ---------- private deal ----------
+  function showDeal(first) {
+    show('deal');
+    var i = st.dealIdx;
+    $('dealCount').textContent = '第 ' + (i + 1) + ' / ' + st.humans + ' 位 · Player ' + (i + 1) + ' of ' + st.humans + (st.humans < st.names.length ? ' · 電腦兔仔已經自己抽咗 Computer rabbits are dealt' : '');
+    $('dealWho').innerHTML = '交俾 ' + esc(st.names[i]) + '<small>Pass the iPad to ' + esc(st.names[i]) + '</small>';
+    $('dealCard').innerHTML = '<div class="rolecard back" id="cardBack"><div style="font-size:64px">🔒</div><div style="font-size:22px;margin-top:8px">我係 ' + esc(st.names[i]) + '<br>撳一下睇身份</div><div class="en" style="margin-top:6px">I am ' + esc(st.names[i]) + '. Tap to see my role.</div></div>';
+    $('dealBtns').innerHTML = '';
+    $('cardBack').onclick = function () { revealCard(i); };
+    if (first) say(i === 0 ? ['deal', 'reveal_tap'] : ['reveal_tap']); else say(pick(['pass_next', 'pass_next2']));
+  }
+  function nm(i) { return esc(st.names[i]) + (st.isBot[i] ? ' 🤖' : ''); }
+  function teamLine(i) {
+    var r = st.roles[i];
+    if (r === R.BANDIT && MB.lookoutIndex(st) >= 0) return '<div class="team">你嘅把風兔係 <b>' + nm(MB.lookoutIndex(st)) + '</b><br><span class="en">Your Lookout is ' + esc(st.names[MB.lookoutIndex(st)]) + '</span></div>';
+    if (r === R.LOOKOUT) return '<div class="team">神偷係 <b>' + nm(MB.banditIndex(st)) + '</b><br><span class="en">The Bandit is ' + esc(st.names[MB.banditIndex(st)]) + '</span></div>';
+    return '';
+  }
+  function roleCardHTML(i, withDice) {
+    var r = st.roles[i], t = ROLE_TXT[r];
+    return '<div class="rolecard">' + ART.rabbit(r, 120, false) + '<h3>' + t[0] + ' <span class="en" style="font-size:18px">' + t[1] + '</span></h3>' +
+      teamLine(i) + '<div class="desc">' + t[2] + '<span class="en">' + t[3] + '</span></div>' + (withDice || '') + '</div>';
+  }
+  function hoursHTML(hs) {
+    return '<div class="dicewrap">' + hs.map(function (h) { return '<div>' + ART.die(h, 74) + '</div>'; }).join('') +
+      '<div class="hourbig">' + hs.map(function (h) { return HZ[h] + '點'; }).join('、') + ' 起身<div class="en">Wake at ' + hs.join(' and ') + '</div></div></div>';
+  }
+  function revealCard(i) {
+    var rolled = !!st.hours[i];
+    var dice = rolled ? hoursHTML(st.hours[i]) :
+      '<div class="dicewrap" id="rollBox"><div class="die" id="dieBtn">' + ART.die(6, 84) + '</div><div class="hourbig">撳粒骰擲' + (st.roles[i] === R.OWL ? '（擲兩次）' : '') + '<div class="en">Tap the die to roll' + (st.roles[i] === R.OWL ? ' (twice)' : '') + '</div></div></div>';
+    $('dealCard').innerHTML = roleCardHTML(i, dice);
+    $('dealBtns').innerHTML = '<button class="primary big" id="hideBtn" ' + (rolled ? '' : 'disabled') + '>記住咗，收埋<small>Got it, hide</small></button>';
+    $('hideBtn').onclick = function () { nextDeal(); };
+    if (!rolled) {
+      say('roll_now', true);
+      $('dieBtn').onclick = function () {
+        var d = $('dieBtn'); d.onclick = null; d.classList.add('rolling');
+        var spins = 0, iv = setInterval(function () { d.innerHTML = ART.die(1 + (spins++ % 6), 84); }, 70);
+        setTimeout(function () {
+          clearInterval(iv);
+          MB.setRoll(st, i, forcedRoll(i) || MB.rollHours(st.roles[i], rand)); saveGame();
+          $('rollBox').outerHTML = hoursHTML(st.hours[i]);
+          $('hideBtn').disabled = false; say('remember', true);
+        }, window.__MB_TEST ? 10 : 900);
+      };
+    }
+  }
+  function forcedRoll(i) { var f = window.__MB_ROLLS; return f && f[i] ? f[i] : null; }
+  function nextDeal() {
+    st.dealIdx++;
+    if (st.dealIdx >= st.humans) { st.phase = 'ready'; saveGame(); return showReady(); }
+    saveGame(); showDeal(false);
+  }
+  function showReady() {
+    show('ready');
+    var o = st.opts, t = '將 iPad 放返枱中間。 Put the iPad in the middle of the table.';
+    if (o.host === 'human') t = '交 iPad 俾主持。主持唔好俾玩家睇到畫面。 Hand the iPad to the host.';
+    $('readyText').textContent = t;
+    var ids = ['all_ready']; if (o.lookout) ids.push('lookout_note'); if (o.owl) ids.push('owl_note'); if (o.host === 'human') ids.push('host_intro'); ids.push('ready_go');
+    say(ids);
+  }
+  $('nightBtn').onclick = function () {
+    unlockAudio(); st.phase = 'night'; st.hour = 0; saveGame();
+    if (st.opts.host === 'human') { showHostHour(); say(pick(['night1', 'night2', 'night3'])); } else startNight(false);
+  };
+
+  // ---------- night (app hosts) ----------
+  function renderNight() {
+    var h = st.hour;
+    $('nightHour').innerHTML = h >= 1 && h <= 6 ? h + ' 點<small>' + HZ[h] + '點鐘 · ' + h + " o'clock</small>" : '🌙<small>夜深 · Night</small>';
+    $('nightDots').innerHTML = [1, 2, 3, 4, 5, 6].map(function (k) { return '<i class="' + (k < h ? 'done' : k === h ? 'now' : '') + '"></i>'; }).join('');
+    var c = $('cakeBtn'); c.className = ''; c.innerHTML = st.stolen ? ART.plate(190) : ART.mooncake(190);
+    renderBots();
+    $('pauseBtn').innerHTML = paused ? '▶ 繼續<small>Continue</small>' : '⏸ 暫停<small>Pause</small>';
+  }
+  function renderBots() {
+    var row = $('botRow'); if (!st) return;
+    row.innerHTML = st.names.map(function (x, i) {
+      if (!st.isBot[i]) return '';
+      var up = windowOpen && st.hours[i].indexOf(windowOpen) >= 0;
+      return '<div class="bot' + (up ? ' awake' : '') + '" data-i="' + i + '">' + ART.rabbit('rabbit', 58, !up) + esc(st.names[i]) + '</div>';
+    }).join('');
+  }
+  function setWindow(open, frac) { $('timer').firstChild.style.width = open ? (frac * 100).toFixed(1) + '%' : '0'; }
+  function startNight(resume) {
+    show('night'); keepAwake(true); closePeek();
+    var rid = ++runId; if (!resume) paused = false;
+    renderNight(); setWindow(false);
+    var startH = Math.max(1, st.hour || 1);
+    (async function () {
+      if (paused) { say('paused'); await waitResume(rid); renderNight(); }
+      if (!st.hour) { await say([pick(['night1', 'night2', 'night3']), 'night_tip']); await wait(2, rid); }
+      for (var h = startH; h <= 6; h++) {
+        if (rid !== runId) return;
+        await waitResume(rid);
+        st.hour = h; saveGame(); renderNight();
+        await say(pick(['wake' + h, 'wake' + h + 'b']));
+        if (rid !== runId) return;
+        windowOpen = h; showPeekBtn(); renderBots();
+        var W = st.opts.wake, warned = false, botDone = false;
+        await wait(W, rid, function (left) {
+          setWindow(true, left / W);
+          if (!botDone && left <= W * 0.7) { botDone = true; botsAct(h); }
+          if (!warned && W >= 8 && left <= 5) { warned = true; say('five_left', true); }
+        });
+        if (rid !== runId) return;
+        windowOpen = 0; $('peekBtn').hidden = true; closePeek(); setWindow(false); renderBots();
+        if (MB.endHour(st, h)) renderNight();
+        saveGame();
+        await say(pick(['sleep' + h, 'sleep_gen']));
+        await wait(1.5, rid);
+      }
+      if (rid !== runId) return;
+      await say('night_end'); await wait(1, rid);
+      if (rid !== runId) return;
+      startDawn(true);
+    })();
+  }
+  var windowOpen = 0;
+  function showPeekBtn() { var w = MB.canPeek(st, windowOpen); $('peekBtn').hidden = w < 0 || st.isBot[w]; }
+  function botsAct(h) {
+    var r = MBBOT.night(st, h, rand); saveGame();
+    if (r.steal >= 0) {
+      var c = $('cakeBtn'), av = document.querySelector('.bot[data-i="' + r.steal + '"]');
+      if (av) av.classList.add('grab');
+      c.className = 'gone'; setTimeout(function () { if (cur === 'night') { c.className = ''; c.innerHTML = ART.plate(190); } }, 750);
+    }
+  }
+  $('cakeBtn').onclick = function () {
+    if (cur !== 'night' || !windowOpen || st.stolen) return;
+    var c = $('cakeBtn');
+    if (MB.tapMooncake(st, windowOpen)) { saveGame(); c.classList.add('gone'); setTimeout(function () { if (st.stolen && cur === 'night') { c.className = ''; c.innerHTML = ART.plate(190); } }, 750); }
+    else { c.classList.remove('wob'); void c.offsetWidth; c.classList.add('wob'); }
+  };
+  $('pauseBtn').onclick = function () {
+    paused = !paused; renderNight();
+    if (paused) { stopVoice(); say('paused'); }
+  };
+  // peek overlay
+  $('peekBtn').onclick = function () {
+    var w = MB.canPeek(st, windowOpen); if (w < 0) return;
+    var g = $('peekGrid'); g.innerHTML = ''; $('peekShow').innerHTML = ''; $('peekTitle').style.display = '';
+    st.names.forEach(function (nm, i) {
+      if (i === w) return;
+      var b = document.createElement('button'); b.textContent = nm;
+      b.onclick = function () {
+        var hs = MB.peek(st, windowOpen, i); if (!hs) return; saveGame();
+        g.innerHTML = ''; $('peekTitle').style.display = 'none';
+        $('peekShow').innerHTML = esc(nm) + '<br>' + hoursHTML(hs);
+        $('peekBtn').hidden = true;
+      };
+      g.appendChild(b);
+    });
+    $('peekBox').classList.add('on');
+  };
+  function closePeek() { $('peekBox').classList.remove('on'); $('peekGrid').innerHTML = ''; $('peekShow').innerHTML = ''; }
+  $('peekClose').onclick = closePeek;
+
+  // ---------- night (a person hosts) ----------
+  function showHostHour() {
+    show('hostNight'); keepAwake(true);
+    var h = st.hour;
+    if (!h) {
+      $('hostHour').innerHTML = '天黑<small>Night falls</small>';
+      $('hostSay').innerHTML = '讀：「天黑喇，所有兔仔閉埋眼。」準備好就撳「下一個鐘」。<br><span class="en">Read: "Night falls, all rabbits close your eyes." Then tap Next hour.</span>';
+      $('hostList').innerHTML = '<div class="hostrow">🎲 全部點數：' + st.names.map(function (nm, i) { return esc(nm) + ' ' + st.hours[i].join('+'); }).join('，') + '</div>';
+      $('hostWake').disabled = true; $('hostSleep').disabled = true; return;
+    }
+    $('hostWake').disabled = false; $('hostSleep').disabled = false;
+    var w = MB.wakers(st, h), b = MB.banditIndex(st);
+    $('hostHour').innerHTML = h + ' 點<small>' + h + " o'clock</small>";
+    var sayTxt = '讀：「' + LINES['wake' + h][0] + '」';
+    if (!w.length) sayTxt += ' 呢個鐘冇人起身，照讀，等幾秒就讀瞓返。';
+    else if (w.length === 1) sayTxt += ' 得一個人起身：佢可以指一個人，撳嗰個名，畀佢睇點數。';
+    else sayTxt += ' 幾個人一齊起身：佢哋只可以互相望。';
+    if (w.indexOf(b) >= 0) sayTxt += ' 神偷喺度，佢一定要攞走月餅。';
+    $('hostSay').innerHTML = sayTxt + '<br><span class="en">Read the wake call, wait a few seconds, then tap Next hour. The app reads the calls for you too.</span>';
+    var html = w.length ? '' : '<div class="hostrow">😴 冇人起身 Nobody wakes</div>';
+    w.forEach(function (i) {
+      var r = st.roles[i];
+      html += '<div class="hostrow">' + ART.rabbit(r, 44, false) + '<b>' + nm(i) + '</b>' +
+        (r === R.BANDIT ? '<span class="tag b">神偷 · 要攞月餅</span>' : r === R.LOOKOUT ? '<span class="tag l">把風</span>' : r === R.OWL ? '<span class="tag o">夜更兔</span>' : '<span class="tag">兔仔</span>') + '</div>';
+    });
+    if (w.length === 1 && st.isBot[w[0]]) {
+      var bp = st.peeks.filter(function (p) { return p.h === h && p.by === w[0]; })[0];
+      if (bp) html += '<div class="note" style="margin:8px 0">🤖 ' + esc(st.names[w[0]]) + ' 自動偷睇咗 ' + nm(bp.target) + '（' + st.hours[bp.target].join('、') + ' 點）。 The computer peeked by itself.</div>';
+    }
+    if (w.indexOf(b) >= 0 && st.isBot[b]) html += '<div class="note" style="margin:8px 0">🤖 電腦神偷已經攞走月餅：主持請將枱上嘅「月餅」拎走。 The computer Bandit took the mooncake: host, remove the table token.</div>';
+    if (w.length === 1 && !st.isBot[w[0]] && MB.canPeek(st, h) >= 0) {
+      html += '<div class="note" style="margin:10px 0 4px">佢指邊個？ Whom do they point at?</div><div class="namegrid" id="hostPeek">' +
+        st.names.map(function (nm, i) { return i === w[0] ? '' : '<button data-i="' + i + '">' + esc(nm) + '</button>'; }).join('') + '</div><div id="hostPeekShow" style="text-align:center;font-size:22px;margin-top:8px"></div>';
+    }
+    $('hostList').innerHTML = html;
+    document.querySelectorAll('#hostPeek button').forEach(function (bt) {
+      bt.onclick = function () {
+        var i = +bt.dataset.i, hs = MB.peek(st, h, i); if (!hs) return; saveGame();
+        $('hostPeek').innerHTML = ''; $('hostPeekShow').innerHTML = '畀佢睇 Show them: ' + esc(st.names[i]) + hoursHTML(hs);
+      };
+    });
+  }
+  $('hostWake').onclick = function () { if (st.hour) say('wake' + st.hour); };
+  $('hostSleep').onclick = function () { if (st.hour) say('sleep' + st.hour); };
+  $('hostNext').onclick = function () {
+    if (st.hour) MB.endHour(st, st.hour);
+    if (st.hour >= 6) { saveGame(); say(['sleep6', 'night_end']).then(function () { if (cur === 'hostNight') startDawn(true); }); $('hostNext').disabled = true; setTimeout(function () { $('hostNext').disabled = false; }, 1500); return; }
+    var ids = st.hour ? ['sleep' + st.hour] : [];
+    st.hour++; MBBOT.night(st, st.hour, rand); saveGame(); showHostHour(); ids.push('wake' + st.hour); say(ids);
+  };
+
+  // ---------- dawn ----------
+  var talkLeft = 0;
+  function startDawn(fresh) {
+    var rid = ++runId; paused = false; closePeek();
+    if (!st.stolen) { st.stolen = true; st.stolenAt = st.hours[MB.banditIndex(st)][0]; }
+    if (fresh || st.phase !== 'dawn') { st.phase = 'dawn'; st.talkLeft = st.opts.talk * 60; }
+    talkLeft = st.talkLeft; saveGame();
+    show('dawn'); keepAwake(true);
+    $('dawnPlate').innerHTML = ART.plate(130); $('dawnTip').textContent = '講吓你幾點起身、見到乜。可以講大話，但唔准俾人睇身份。 Say when you woke and what you saw. Lies are allowed.';
+    $('pauseTalk').innerHTML = '⏸ 暫停<small>Pause</small>';
+    var needClaims = st.isBot.some(Boolean) && !st.botsSpoke;
+    ['clock', 'dawnTip', 'dawnBtns', 'dawnBtns2'].forEach(function (id) { $(id).hidden = needClaims; });
+    $('claimBox').hidden = !needClaims;
+    renderTalkLog();
+    if (needClaims) { drawClaims(); if (fresh) say([pick(['dawn1', 'dawn2', 'dawn3']), 'claim_prompt']); return; }
+    (async function () {
+      if (fresh) await say([pick(['dawn1', 'dawn2', 'dawn3']), 'discuss']);
+      await talkTimer(rid);
+    })();
+  }
+  async function talkTimer(rid) {
+    var tips = ['tip1', 'tip2', 'tip3', 'tip4', 'tip5', 'tip6']; if (st.opts.lookout) tips.push('tip7');
+    var lastTip = talkLeft, spoke = {}, prev = talkLeft;
+    await wait(talkLeft, rid, function (left) {
+      talkLeft = left; st.talkLeft = left;
+      var m = Math.floor(Math.ceil(left) / 60), sec = Math.ceil(left) % 60;
+      $('clock').textContent = m + ':' + (sec < 10 ? '0' : '') + sec;
+      [[60, 'time60'], [30, 'time30'], [10, 'time10']].forEach(function (x) { if (prev > x[0] && left <= x[0] && !spoke[x[1]]) { spoke[x[1]] = 1; say(x[1], true); } });
+      if (lastTip - left >= 40 && left > 35 && tips.length) {
+        lastTip = left; var t = tips.splice(Math.floor(Math.random() * tips.length), 1)[0];
+        $('dawnTip').textContent = LINES[t][0] + ' ' + LINES[t][1]; say(t, true);
+      }
+      prev = left;
+      if (Math.floor(left) % 5 === 0) saveGame();
+    });
+    if (rid !== runId) return;
+    await say('time_up');
+    if (rid !== runId) return;
+    startVote();
+  }
+  // morning check-in: people say which hour they woke (truth or lie) so the computer rabbits can reason
+  var claimPick = {};
+  function drawClaims() {
+    claimPick = {};
+    $('claimRows').innerHTML = st.names.map(function (x, i) {
+      if (st.isBot[i]) return '';
+      return '<div class="claimrow" data-i="' + i + '"><b>' + esc(st.names[i]) + '</b>' + [1, 2, 3, 4, 5, 6].map(function (h) { return '<button data-h="' + h + '">' + h + '</button>'; }).join('') +
+        '<button data-h="0" class="sel">唔講</button></div>';
+    }).join('');
+    document.querySelectorAll('.claimrow').forEach(function (row) {
+      var i = +row.dataset.i;
+      row.querySelectorAll('button').forEach(function (bt) {
+        bt.onclick = function () {
+          var h = +bt.dataset.h, cur2 = claimPick[i] || [];
+          if (!h) cur2 = []; else if (cur2.indexOf(h) >= 0) cur2 = cur2.filter(function (x) { return x !== h; }); else cur2 = cur2.concat([h]).slice(-2);
+          claimPick[i] = cur2;
+          row.querySelectorAll('button').forEach(function (b2) { var hh = +b2.dataset.h; b2.classList.toggle('sel', hh ? cur2.indexOf(hh) >= 0 : !cur2.length); });
+        };
+      });
+    });
+  }
+  $('claimGo').onclick = function () {
+    if (st.botsSpoke || !st.isBot.some(Boolean)) return;
+    $('claimGo').disabled = true;
+    st.names.forEach(function (x, i) { if (!st.isBot[i]) st.claims[i] = claimPick[i] && claimPick[i].length ? { h: claimPick[i].slice().sort() } : null; });
+    var rid = ++runId; $('claimBox').hidden = true;
+    var order = st.names.map(function (x, i) { return i; }).filter(function (i) { return st.isBot[i]; }).sort(function () { return rand() - 0.5; });
+    (async function () {
+      await say('bots_talk');
+      for (var k = 0; k < order.length; k++) {
+        if (rid !== runId) return;
+        var rec = MBBOT.speak(st, order[k], rand); st.talk.push(rec); saveGame(); renderTalkLog();
+        await say([{ n: rec.i }].concat(rec.sp));
+        await wait(0.6, rid);
+      }
+      if (rid !== runId) return;
+      st.botsSpoke = true; saveGame(); $('claimGo').disabled = false;
+      ['clock', 'dawnTip', 'dawnBtns', 'dawnBtns2'].forEach(function (id) { $(id).hidden = false; });
+      await say('bots_done');
+      if (rid !== runId) return;
+      talkTimer(rid);
+    })();
+  };
+  function renderTalkLog() {
+    var claims = st.names.map(function (x, i) { return !st.isBot[i] && st.claims[i] ? esc(st.names[i]) + '：' + st.claims[i].h.join('、') + ' 點' : ''; }).filter(Boolean);
+    $('talkLog').innerHTML = (claims.length ? '<div class="note">真人報咗 People said: ' + claims.join('　') + '</div>' : '') +
+      (st.talk || []).map(function (t) {
+        return '<div class="bubble">' + ART.rabbit('rabbit', 40, false) + '<div><b>' + esc(st.names[t.i]) + ' 🤖</b> ' + esc(speechText(t.sp, 0)) + '<span class="en">' + esc(speechText(t.sp, 1)) + '</span></div></div>';
+      }).join('');
+  }
+  $('moreTime').onclick = function () { runId++; st.talkLeft = talkLeft + 60; saveGame(); say('more_time'); startDawn(false); };
+  $('pauseTalk').onclick = function () { paused = !paused; $('pauseTalk').innerHTML = paused ? '▶ 繼續<small>Continue</small>' : '⏸ 暫停<small>Pause</small>'; };
+  $('toVote').onclick = function () { runId++; stopVoice(); startVote(); };
+  $('recheck').onclick = function () {
+    paused = true; $('pauseTalk').innerHTML = '▶ 繼續<small>Continue</small>';
+    var g = $('checkGrid'); g.innerHTML = ''; $('checkCard').innerHTML = '';
+    st.names.forEach(function (nm, i) {
+      if (st.isBot[i]) return;
+      var b = document.createElement('button'); b.textContent = nm;
+      b.onclick = function () { g.innerHTML = ''; $('checkCard').innerHTML = roleCardHTML(i, hoursHTML(st.hours[i])); };
+      g.appendChild(b);
+    });
+    $('checkBox').classList.add('on');
+  };
+  $('checkClose').onclick = function () { $('checkBox').classList.remove('on'); $('checkCard').innerHTML = ''; };
+
+  // ---------- vote ----------
+  var voteSel = [], voteStage = 1, voteAllowed = null, tally = null;
+  function hasBots() { return st.isBot.some(Boolean); }
+  function startVote() {
+    runId++; paused = false; st.phase = 'vote'; saveGame(); show('vote');
+    voteStage = 1; voteAllowed = null; voteSel = []; tally = null;
+    $('voteTitle').innerHTML = '一齊指！<small>Point together!</small>';
+    $('voteText').textContent = '撳掣，聽到「指」就一齊指住你覺得係神偷嘅兔仔。 Tap the button and point when you hear "point".';
+    $('voteGoBox').hidden = false; $('voteGrid').innerHTML = ''; $('botVoteBox').innerHTML = ''; $('voteOk').disabled = true;
+    say('vote_ready');
+  }
+  $('voteGo').onclick = function () {
+    $('voteGoBox').hidden = true;
+    if (hasBots()) {
+      tally = st.names.map(function () { return 0; });
+      var lines = [];
+      st.names.forEach(function (x, i) {
+        if (!st.isBot[i] || (voteAllowed && voteAllowed.indexOf(i) >= 0)) return; // tied rabbits sit out
+        var t = MBBOT.vote(st, i, rand, voteAllowed); if (t < 0) return;
+        tally[t]++; lines.push('<div class="bubble">' + ART.rabbit('rabbit', 34, false) + '<div><b>' + esc(st.names[i]) + ' 🤖</b> 👉 ' + nm(t) + '</div></div>');
+      });
+      $('botVoteBox').innerHTML = lines.join('');
+      st.botVotes = tally.slice(); saveGame();
+      say('vote_321').then(function () { if (cur !== 'vote') return; say(['bot_votes', 'count_votes'], true); });
+      $('voteText').textContent = '電腦兔仔嘅票已經計咗。真人每隻手指撳一下「＋」。最多票嘅兔仔會被捉。 Computer votes are in. Tap + once for each human finger.';
+    } else {
+      say('vote_321').then(function () { if (cur !== 'vote') return; say('vote_enter', true); });
+      $('voteText').textContent = '數吓邊個最多手指，撳佢個名。平票就撳晒佢哋。 Tap the name with the most fingers. Tie? Tap them all.';
+    }
+    drawVoteGrid();
+  };
+  function tallyTop() {
+    var max = 0; tally.forEach(function (v, i) { if ((!voteAllowed || voteAllowed.indexOf(i) >= 0) && v > max) max = v; });
+    return max ? tally.map(function (v, i) { return v === max && (!voteAllowed || voteAllowed.indexOf(i) >= 0) ? i : -1; }).filter(function (i) { return i >= 0; }) : [];
+  }
+  function drawVoteGrid() {
+    var g = $('voteGrid'); g.innerHTML = '';
+    if (tally) {
+      var top = tallyTop();
+      st.names.forEach(function (x, i) {
+        var ok = !voteAllowed || voteAllowed.indexOf(i) >= 0;
+        var d = document.createElement('div'); d.className = 'tally' + (ok ? '' : ' out') + (top.indexOf(i) >= 0 ? ' top' : '');
+        d.innerHTML = '<span>' + nm(i) + '</span><span style="display:flex;align-items:center;gap:6px"><button data-d="-1"' + (ok ? '' : ' disabled') + '>−</button><span class="cnt">' + tally[i] + '</span><button data-d="1"' + (ok ? '' : ' disabled') + '>＋</button></span>';
+        d.querySelectorAll('button').forEach(function (bt) { bt.onclick = function () { tally[i] = Math.max(0, tally[i] + +bt.dataset.d); drawVoteGrid(); }; });
+        g.appendChild(d);
+      });
+      voteSel = top; $('voteOk').disabled = !top.length; return;
+    }
+    st.names.forEach(function (x, i) {
+      var b = document.createElement('button'); b.textContent = st.names[i];
+      var ok = !voteAllowed || voteAllowed.indexOf(i) >= 0;
+      if (!ok) { b.className = 'out'; b.disabled = true; }
+      b.onclick = function () {
+        var k = voteSel.indexOf(i); if (k >= 0) voteSel.splice(k, 1); else voteSel.push(i);
+        b.classList.toggle('sel', voteSel.indexOf(i) >= 0); $('voteOk').disabled = !voteSel.length;
+      };
+      g.appendChild(b);
+    });
+  }
+  $('voteOk').onclick = function () {
+    if (!voteSel.length) return;
+    var r = MB.vote(st, voteSel, voteStage);
+    if (r.kind === 'revote') {
+      voteStage = 2; voteAllowed = r.tied; voteSel = []; tally = null; $('voteOk').disabled = true;
+      $('voteTitle').innerHTML = '平票！再指一次<small>Tie! Point again</small>';
+      $('voteText').textContent = '平票嘅兔仔唔使指，其他人只可以指佢哋。 The tied rabbits sit out; everyone else points only at them.';
+      $('voteGrid').innerHTML = ''; $('botVoteBox').innerHTML = ''; $('voteGoBox').hidden = false;
+      say('tie_revote'); return;
+    }
+    showResult(r, voteSel.length > 1 && st.opts.tie === 'all');
+  };
+
+  // ---------- result ----------
+  function addScores(r) {
+    var sc = loadScores(); sc.rounds = (sc.rounds || 0) + 1; sc.pts = sc.pts || {};
+    st.names.forEach(function (nm, i) { sc.pts[nm] = (sc.pts[nm] || 0) + r.points[i]; });
+    try { localStorage.setItem(SCORES, JSON.stringify(sc)); } catch (e) {}
+  }
+  function loadScores() { try { return JSON.parse(localStorage.getItem(SCORES) || '{}'); } catch (e) { return {}; } }
+  function showResult(r, tieAll) {
+    st.phase = 'over'; saveGame(); addScores(r); show('result'); keepAwake(false);
+    var box = $('revealBox'); box.innerHTML = ''; $('verdict').textContent = ''; $('roleTable').innerHTML = '';
+    var seq = [];
+    if (r.none) seq.push(['tie_none']);
+    else { if (tieAll) seq.push(['tie_all']); seq.push(['reveal']); }
+    (async function () {
+      var rid = ++runId;
+      for (var k = 0; k < seq.length; k++) await say(seq[k], k > 0);
+      if (rid !== runId) return;
+      r.accused.forEach(function (i) {
+        var role = st.roles[i], d = document.createElement('div'); d.className = 'rv';
+        d.innerHTML = ART.rabbit(role, 96, false) + '<b>' + esc(st.names[i]) + '</b>' + ROLE_TXT[role][0] + '<div class="en">' + ROLE_TXT[role][1] + '</div>';
+        box.appendChild(d);
+      });
+      var lines = [];
+      if (!r.none) r.accused.forEach(function (i) { var role = st.roles[i]; lines.push(role === R.BANDIT ? pick(['caught1', 'caught2']) : role === R.LOOKOUT ? 'caught_lookout' : pick(['innocent1', 'innocent2'])); });
+      if (!r.caught) {
+        var b = MB.banditIndex(st), d2 = document.createElement('div'); d2.className = 'rv'; d2.style.outline = '4px solid #d8433a';
+        d2.innerHTML = ART.rabbit('bandit', 96, false) + '<b>' + esc(st.names[b]) + '</b>真正嘅神偷<div class="en">The real Bandit</div>';
+        setTimeout(function () { if (cur === 'result') box.appendChild(d2); }, 1200);
+      }
+      var v = $('verdict');
+      v.className = 'verdict ' + (r.caught ? 'good' : 'bad');
+      v.innerHTML = r.caught ? '🐰 兔仔贏！<div class="en">The rabbits win!</div>' : '🥮 神偷贏！<div class="en">The Bandit wins!</div>';
+      lines.push(r.caught ? pick(['rabbits_win1', 'rabbits_win2']) : (MB.lookoutIndex(st) >= 0 ? 'bandit_win_team' : pick(['bandit_win1', 'bandit_win2'])));
+      lines.push('score');
+      drawTable(r);
+      say(lines, true);
+    })();
+  }
+  function drawTable(r) {
+    var sc = loadScores().pts || {};
+    var html = '<tr><th>玩家</th><th>身份</th><th>起身</th><th>今局</th><th>總分</th></tr>';
+    st.names.forEach(function (nm, i) {
+      var role = st.roles[i], win = r.winners.indexOf(i) >= 0;
+      html += '<tr><td>' + esc(nm) + (st.isBot[i] ? ' 🤖' : '') + '</td><td>' + ROLE_TXT[role][0] + '</td><td>' + st.hours[i].join('、') + ' 點</td><td class="' + (win ? 'win' : '') + '">' + (win ? '+' + r.points[i] : '0') + '</td><td>' + (sc[nm] || 0) + '</td></tr>';
+    });
+    var steal = st.stolenAt ? '月餅喺 ' + st.stolenAt + ' 點俾人偷走。 The mooncake was taken at ' + st.stolenAt + " o'clock." : '';
+    $('roleTable').innerHTML = html + '<tr><td colspan="5" class="note">' + steal + '</td></tr>';
+  }
+  $('nextRound').onclick = function () { unlockAudio(); var names = st.names.slice(), bots = st.isBot.slice(), lv = st.level; say('again'); newRound(names, bots, lv); };
+  $('toHome').onclick = showHome;
+
+  // ---------- scores ----------
+  function openScores() {
+    var sc = loadScores(), pts = sc.pts || {}, ks = Object.keys(pts).sort(function (a, b) { return pts[b] - pts[a]; });
+    $('scoreBody').innerHTML = ks.length ? '<p class="note" style="color:#66788a">已經玩咗 ' + (sc.rounds || 0) + ' 局 · ' + (sc.rounds || 0) + ' rounds</p><table class="tbl" style="color:#1b2a36">' +
+      ks.map(function (k, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(k) + '</td><td><b>' + pts[k] + '</b> 分</td></tr>'; }).join('') + '</table>'
+      : '<p>未有分數。 No scores yet.</p>';
+    $('scoreDlg').showModal();
+  }
+  $('scoreBtn').onclick = openScores; $('scoreBtn2').onclick = openScores;
+  $('scoreClose').onclick = function () { $('scoreDlg').close(); };
+  $('scoreReset').onclick = function () { if (confirm('清除所有分數？ Clear all scores?')) { try { localStorage.removeItem(SCORES); } catch (e) {} openScores(); } };
+
+  // ---------- rules ----------
+  var RULE_IDS = ['intro', 'rule_roll', 'rule_alone', 'rule_group', 'rule_bandit', 'rule_dawn', 'rule_vote', 'rule_lookout', 'rule_owl', 'rule_tie_revote', 'rule_tie_all'];
+  function rulesHTML() {
+    var li = function (id) { return '<li>' + LINES[id][0] + '<span class="en">' + LINES[id][1] + '</span></li>'; };
+    return '<h2>點樣玩 <small>How to play</small></h2><ol>' + RULE_IDS.slice(0, 7).map(li).join('') + '</ol>' +
+      '<h3>特別角色 Special roles</h3><ul>' + ['rule_lookout', 'rule_owl'].map(li).join('') + '</ul>' +
+      '<h3>人數同平衡 Group size and balance</h3><ul>' +
+      '<li>4–5 人：1 神偷對 3–4 隻兔仔。人少時大家亂指好易平票，舊玩法平票全部揭，兔仔幾乎包贏，所以預設平票再指一次，再平就神偷走甩。<span class="en">4–5 players: 1 Bandit against 3–4 rabbits. With few voters, ties happen often and revealing everyone tied lets the rabbits win almost every time, so a tie means pointing again, and a second tie lets the Bandit escape.</span></li>' +
+      '<li>6 人：標準玩法，平票全部揭。<span class="en">6 players: the standard game; all tied rabbits are revealed.</span></li>' +
+      '<li>7–8 人：神偷起身時有其他兔仔望住嘅機會約七成，所以加一隻把風兔幫手。<span class="en">7–8 players: about 7 times in 10 someone wakes with the Bandit, so a Lookout joins the Bandit\'s side.</span></li>' +
+      '<li>如果某一方贏得太多，可以喺設定加減把風兔或者夜更兔。<span class="en">If one side keeps winning, add or remove the Lookout or the Night Owl in setup.</span></li></ul>' +
+      '<h3>電腦兔仔 Computer rabbits</h3><ul><li>人唔夠可以加電腦兔仔，一共 4 至 8 隻。電腦兔仔自己抽身份、擲骰、起身、偷睇；電腦神偷會自己攞走月餅，起身嗰陣你會見到佢郁。天光前，真人先報自己幾點起身（可以講大話），之後電腦兔仔輪流發言，投票時電腦嘅票會自動計埋。<span class="en">Short of people? Add computer rabbits, 4 to 8 rabbits in all. They draw roles, roll, wake and peek by themselves, and a computer Bandit takes the mooncake on its own. At dawn, people first say which hour they woke (lies allowed), then the computer rabbits speak, and their votes are counted for you.</span></li>' +
+      '<li>簡單：電腦講嘢求其啲，投票都係估。進階：電腦會對證大家講嘅鐘數、偷睇到嘅點數同月餅幾時唔見，捉出講大話嘅人；電腦神偷亦識揀一個冇人可以查嘅鐘數嚟講大話，或者反咬見到佢嘅人。<span class="en">Easy: the computer talks loosely and guesses. Advanced: it checks everyone\'s hours against what it saw, peeked and when the mooncake vanished, and a computer Bandit lies about an hour nobody can check or blames the rabbit who saw it.</span></li></ul>' +
+      '<h3>iPad 做主持 When the iPad hosts</h3><ul><li>每個人輪流偷睇自己身份、喺 iPad 擲骰。天黑之後 iPad 放枱中間。叫到你個鐘，得你一個就撳「偷睇」；神偷撳月餅偷走佢，唔記得撳 iPad 都會自動幫你偷。每個鐘嘅時間都一樣長，聽聲估唔到邊個鐘有人。<span class="en">Everyone checks their role and rolls on the iPad in secret. At night the iPad sits in the middle. Alone at your hour? Tap Peek. The Bandit taps the mooncake; if they forget, it is taken for them. Every hour lasts the same time, so the clock gives nothing away.</span></li>' +
+      '<li>真人主持：主持唔落場，拎住 iPad，畫面話佢知每個鐘邊個起身。<span class="en">Human host: the host does not play, holds the iPad and sees who wakes each hour.</span></li></ul>';
+  }
+  $('rulesBtn').onclick = function () { $('rulesBody').innerHTML = rulesHTML(); $('rulesDlg').showModal(); };
+  $('rulesClose').onclick = function () { stopVoice(); $('rulesDlg').close(); };
+  $('rulesRead').onclick = function () { unlockAudio(); say(RULE_IDS); };
+
+  // ---------- start ----------
+  updVoiceBtn(); showHome();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  window.__MB = { get st() { return st; }, startVote: startVote, show: show };
+})();
+
+</script>
+</body>
+</html>
