@@ -281,7 +281,8 @@ dialog button.primary { background: var(--red); color: #fff; border-color: var(-
 <dialog id="scoreDlg"><h2>計分 <small>Scores</small></h2><div id="scoreBody"></div><div class="btns" style="justify-content:flex-end"><button id="scoreReset">清除分數</button><button class="primary" id="scoreClose">關閉</button></div></dialog>
 <div id="toast"></div>
 <script>
-var MB_LINES = {"intro": ["歡迎嚟到月餅神偷！中秋夜，一班兔仔守住最後一個月餅，但係佢哋好眼瞓。入面有一隻兔仔，其實係月餅神偷。今晚由我做主持，我會由一點叫到六點，等大家輪流起身。天光之後，大家一齊搵出邊個偷咗月餅！", "Welcome to Mooncake Bandit! On the night of the Moon Festival, a group of sleepy rabbits guards the last mooncake. But one of the rabbits is secretly the Mooncake Bandit. I will be your host tonight. I will call the hours from one to six, and each of you wakes up at your own hour. At dawn, work together to find out who took the mooncake!"], "rule_roll": ["每隻兔仔都會偷偷擲一粒骰，擲到幾多點，就係你幾點鐘起身。記住你嘅點數，唔好話俾人知。", "Each rabbit secretly rolls one die. The number you roll is the hour you wake up. Remember your number, and keep it to yourself."], "rule_alone": ["如果叫到你個鐘，得你一隻兔仔起身，你可以偷睇另一隻兔仔嘅點數，睇完就閉返眼。", "If you are the only rabbit awake at your hour, you may peek at one other rabbit's number, then close your eyes again."], "rule_group": ["如果同一個鐘有幾隻兔仔一齊起身，大家只可以互相望吓，唔可以偷睇。", "If several rabbits wake at the same hour, you may only look at each other. Nobody may peek."], "rule_bandit": ["月餅神偷起身嗰陣，一定要偷走月餅，就算有其他兔仔睇住都要偷！", "When the Bandit wakes, they must steal the mooncake, even if other rabbits are watching!"], "rule_dawn": ["天光之後，大家自由傾偈。你可以講真話，亦可以講大話，但唔可以俾人睇你嘅身份或者點數。", "At dawn, everyone talks freely. You may tell the truth or you may lie, but you may never show anyone your role or your number."], "rule_vote": ["傾完之後，大家一齊指住你覺得係神偷嘅兔仔。最多人指嘅兔仔要揭身份。捉到神偷，兔仔就贏；捉唔到，神偷就贏。", "After the talk, everyone points at the rabbit they think is the Bandit at the same time. The rabbit with the most fingers shows their role. Catch the Bandit and the rabbits win. Miss, and the Bandit wins."], "rule_lookout": ["人多嘅時候，會有一隻把風兔。把風兔同神偷係同一隊，佢哋一開始已經知道對方係邊個。把風兔要幫神偷走甩。", "In bigger groups there is also a Lookout. The Lookout is on the Bandit's side, and the two of them know each other from the start. The Lookout helps the Bandit get away."], "rule_owl": ["夜更兔係好兔仔，佢會擲兩次，有兩個唔同嘅鐘數起身，所以見到嘅嘢多啲。", "The Night Owl is a good rabbit who rolls twice and wakes at two different hours, so they see more."], "rule_tie_revote": ["人少嘅時候，如果平票，平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次。再平票，就當冇人被捉。", "In small groups, if there is a tie, the tied rabbits sit out and everyone else points again, only at them. If it is still a tie, nobody is caught."], "rule_tie_all": ["人多嘅時候，如果平票，平票嘅兔仔全部都要揭身份，只要入面有神偷，兔仔就贏。", "In bigger groups, if there is a tie, all the tied rabbits show their roles. If the Bandit is among them, the rabbits win."], "setup": ["揀幾多個人玩，打埋大家嘅名，就可以開始。", "Choose how many are playing and type everyone's name, then we can begin."], "deal": ["而家派身份。每個人輪流攞 iPad，偷偷睇自己嘅身份，再擲骰。其他人望開啲，唔好偷睇！", "Now I will deal the roles. Take turns holding the iPad to see your role in secret, then roll your die. Everyone else, look away!"], "pass_next": ["請將 iPad 交俾下一位兔仔。", "Please pass the iPad to the next rabbit."], "pass_next2": ["好，傳落去俾下一位，記得遮住個畫面。", "Good. Pass it on to the next player, and keep the screen covered."], "reveal_tap": ["準備好就撳住張卡，睇你嘅身份。", "When you are ready, press and hold the card to see your role."], "roll_now": ["而家撳粒骰，擲你嘅起身鐘數。", "Now tap the die to roll your wake-up hour."], "remember": ["記住你嘅點數，然後撳收埋。", "Remember your number, then tap Hide."], "all_ready": ["全部兔仔都準備好。將 iPad 放返枱中間，月餅都喺度喇。", "Every rabbit is ready. Put the iPad back in the middle of the table. The mooncake is right here."], "owl_note": ["今局有一隻夜更兔，佢會喺兩個鐘數起身。", "There is a Night Owl this round, who wakes at two hours."], "lookout_note": ["今局有一隻把風兔，佢同神偷係同一隊。", "There is a Lookout this round, on the Bandit's side."], "ready_go": ["準備好就撳「開始天黑」。", "When you are ready, tap Start the night."], "night1": ["天黑喇。所有兔仔，閉埋眼，瞓覺。", "Night falls. All rabbits, close your eyes and go to sleep."], "night2": ["月光好靚，兔仔好眼瞓。大家閉埋眼，唔好偷望。", "The moon is bright and the rabbits are sleepy. Everyone, close your eyes. No peeking."], "night3": ["夜深喇，嘘……全部兔仔閉眼，靜靜哋瞓。", "It is late. Shh. All rabbits close your eyes and sleep quietly."], "night_tip": ["記住：叫到你個鐘數，先好擘大眼。", "Remember: open your eyes only when I call your hour."], "wake1": ["一點鐘。擲到一點嘅兔仔，擘大眼。", "One o'clock. Rabbits who rolled one, open your eyes."], "wake1b": ["噹噹噹，一點鐘到喇！一點嘅兔仔，起身睇吓。", "Ding ding ding, it is one o'clock! One o'clock rabbits, wake up and look around."], "sleep1": ["一點鐘過咗。一點嘅兔仔，閉返眼。", "One o'clock is over. One o'clock rabbits, close your eyes."], "wake2": ["兩點鐘。擲到兩點嘅兔仔，擘大眼。", "Two o'clock. Rabbits who rolled two, open your eyes."], "wake2b": ["噹噹噹，兩點鐘到喇！兩點嘅兔仔，起身睇吓。", "Ding ding ding, it is two o'clock! Two o'clock rabbits, wake up and look around."], "sleep2": ["兩點鐘過咗。兩點嘅兔仔，閉返眼。", "Two o'clock is over. Two o'clock rabbits, close your eyes."], "wake3": ["三點鐘。擲到三點嘅兔仔，擘大眼。", "Three o'clock. Rabbits who rolled three, open your eyes."], "wake3b": ["噹噹噹，三點鐘到喇！三點嘅兔仔，起身睇吓。", "Ding ding ding, it is three o'clock! Three o'clock rabbits, wake up and look around."], "sleep3": ["三點鐘過咗。三點嘅兔仔，閉返眼。", "Three o'clock is over. Three o'clock rabbits, close your eyes."], "wake4": ["四點鐘。擲到四點嘅兔仔，擘大眼。", "Four o'clock. Rabbits who rolled four, open your eyes."], "wake4b": ["噹噹噹，四點鐘到喇！四點嘅兔仔，起身睇吓。", "Ding ding ding, it is four o'clock! Four o'clock rabbits, wake up and look around."], "sleep4": ["四點鐘過咗。四點嘅兔仔，閉返眼。", "Four o'clock is over. Four o'clock rabbits, close your eyes."], "wake5": ["五點鐘。擲到五點嘅兔仔，擘大眼。", "Five o'clock. Rabbits who rolled five, open your eyes."], "wake5b": ["噹噹噹，五點鐘到喇！五點嘅兔仔，起身睇吓。", "Ding ding ding, it is five o'clock! Five o'clock rabbits, wake up and look around."], "sleep5": ["五點鐘過咗。五點嘅兔仔，閉返眼。", "Five o'clock is over. Five o'clock rabbits, close your eyes."], "wake6": ["六點鐘。擲到六點嘅兔仔，擘大眼。", "Six o'clock. Rabbits who rolled six, open your eyes."], "wake6b": ["噹噹噹，六點鐘到喇！六點嘅兔仔，起身睇吓。", "Ding ding ding, it is six o'clock! Six o'clock rabbits, wake up and look around."], "sleep6": ["六點鐘過咗。六點嘅兔仔，閉返眼。", "Six o'clock is over. Six o'clock rabbits, close your eyes."], "sleep_gen": ["時間到，閉返眼，瞓返落去。", "Time is up. Close your eyes and go back to sleep."], "five_left": ["仲有五秒。", "Five seconds left."], "night_end": ["六點鐘過咗……太陽就快出嚟。", "Six o'clock is over. The sun is about to rise."], "paused": ["暫停咗。準備好就撳繼續。", "Paused. Tap Continue when you are ready."], "dawn1": ["天光喇！所有兔仔擘大眼……咦，月餅唔見咗！", "Dawn! All rabbits, open your eyes. Oh no, the mooncake is gone!"], "dawn2": ["雞啼喇，大家起身！枱中間嗰個月餅，俾人偷咗！", "The rooster crows, everyone up! The mooncake in the middle has been stolen!"], "dawn3": ["早晨！月餅冇咗，神偷就喺你哋當中。", "Good morning! The mooncake is gone, and the Bandit is one of you."], "discuss": ["而家開始傾偈。講吓你幾點起身、見到啲乜。可以講大話，但唔准俾人睇身份。", "Start talking now. Say what hour you woke and what you saw. You may lie, but nobody may show their role."], "tip1": ["你係咪一個人起身？如果係，你偷睇咗邊個嘅點數？", "Were you awake alone? If so, whose number did you peek at?"], "tip2": ["有冇兔仔同你一齊起身？你見到佢哋做咩？", "Did anyone wake up with you? What did you see them do?"], "tip3": ["你起身嗰陣，月餅仲喺唔喺度？呢個好重要。", "When you woke up, was the mooncake still there? That matters a lot."], "tip4": ["留意吓，邊個講嘅鐘數同其他人對唔上。", "Listen for whose hour does not match what others say."], "tip5": ["神偷都要講自己幾點起身，佢會點樣講大話呢？", "The Bandit has to claim an hour too. How will they lie?"], "tip6": ["如果有兩隻兔仔講同一個鐘數，佢哋應該見過對方。", "If two rabbits claim the same hour, they should have seen each other."], "tip7": ["把風兔會幫神偷講大話，小心啲。", "The Lookout will lie for the Bandit. Be careful."], "time60": ["仲有一分鐘。", "One minute left."], "time30": ["仲有三十秒，準備決定。", "Thirty seconds left. Get ready to decide."], "time10": ["十秒！", "Ten seconds!"], "time_up": ["時間到！停一停。", "Time is up! Stop talking."], "more_time": ["好，加多一分鐘。", "Okay, one more minute."], "vote_ready": ["準備投票。聽到「指」，就一齊指住你覺得係神偷嘅兔仔。", "Get ready to vote. When you hear \"point\", everyone points at the rabbit you think is the Bandit."], "vote_321": ["三，二，一，指！", "Three, two, one, point!"], "vote_enter": ["數吓邊個最多手指，撳佢個名。平票就撳晒佢哋。", "Count who has the most fingers and tap their name. If it is a tie, tap all of them."], "tie_revote": ["平票！平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次。", "A tie! The tied rabbits sit out, and everyone else points again, only at them."], "tie_none": ["又係平票……冇結論，神偷趁亂走甩咗！", "Another tie. No decision, and the Bandit slips away in the confusion!"], "tie_all": ["平票！平票嘅兔仔，全部揭身份！", "A tie! All the tied rabbits show their roles!"], "reveal": ["揭曉身份……", "Revealing the role..."], "caught1": ["捉到喇！佢就係月餅神偷！", "Caught! That is the Mooncake Bandit!"], "caught2": ["冇錯，就係佢！月餅搵返喇！", "That is right, it was them! The mooncake is back!"], "innocent1": ["唔係佢！佢係無辜嘅兔仔。", "Not them! That rabbit is innocent."], "innocent2": ["哎呀，捉錯咗，佢只係一隻眼瞓兔。", "Oops, wrong rabbit. That was just a sleepy rabbit."], "caught_lookout": ["佢係把風兔！可惜神偷唔係佢。", "That is the Lookout! But it is not the Bandit."], "rabbits_win1": ["兔仔贏！月餅保住咗，大家一齊食月餅！", "The rabbits win! The mooncake is saved, so everyone gets a slice!"], "rabbits_win2": ["好兔仔大勝！神偷今晚冇月餅食。", "A big win for the good rabbits! No mooncake for the Bandit tonight."], "bandit_win1": ["神偷贏！月餅已經俾佢食咗！", "The Bandit wins! The mooncake has already been eaten!"], "bandit_win2": ["神偷走甩咗！大家再小心啲啦。", "The Bandit got away! Watch more closely next time."], "bandit_win_team": ["神偷同把風一齊贏！", "The Bandit and the Lookout win together!"], "who_bandit": ["今晚嘅神偷係……睇吓畫面。", "Tonight's Bandit was... look at the screen."], "score": ["分數已經加好。神偷走甩有兩分，其他贏家各一分。", "Scores are added. The Bandit gets two points for escaping, and every other winner gets one."], "again": ["再玩一局？撳「下一局」，我會重新派身份。", "Another round? Tap Next round and I will deal new roles."], "peek_hide": ["睇完記得撳收埋。", "When you have looked, tap Hide."], "host_intro": ["今局由真人做主持。主持拎住 iPad，照住畫面讀，或者等我幫你讀。", "A person is hosting this round. The host holds the iPad and reads from the screen, or lets me read for them."], "host_next": ["主持，準備好就撳下一個鐘。", "Host, tap Next hour when you are ready."], "small_mode": ["四至五個人玩：平票會再指一次，咁樣神偷同兔仔先夠公平。", "With four or five players, a tie leads to a second round of pointing, which keeps the Bandit and the rabbits even."], "big_mode": ["七至八個人玩：加多一隻把風兔，幫神偷遮掩。", "With seven or eight players, a Lookout joins to help cover for the Bandit."], "nm0": ["蓮蓉", "Lotus"], "nm1": ["豆沙", "Red Bean"], "nm2": ["蛋黃", "Yolk"], "nm3": ["五仁", "Five Nut"], "nm4": ["奶黃", "Custard"], "nm5": ["芝麻", "Sesame"], "nm6": ["椰絲", "Coconut"], "c_wake1": ["我一點起身。", "I woke up at one."], "c_also1": ["之後一點我又起身。", "Then I woke up again at one."], "c_val1": ["，佢係一點。", ", whose number was one."], "c_said1": ["話自己一點起身，", "says they woke at one,"], "c_seenat1": ["我一點見到", "At one I saw"], "c_but_said1": ["起身，但係佢話自己一點。", "awake, but they say it was one."], "c_peek_was1": ["佢明明係一點，", "Their number was really one,"], "c_wake2": ["我兩點起身。", "I woke up at two."], "c_also2": ["之後兩點我又起身。", "Then I woke up again at two."], "c_val2": ["，佢係兩點。", ", whose number was two."], "c_said2": ["話自己兩點起身，", "says they woke at two,"], "c_seenat2": ["我兩點見到", "At two I saw"], "c_but_said2": ["起身，但係佢話自己兩點。", "awake, but they say it was two."], "c_peek_was2": ["佢明明係兩點，", "Their number was really two,"], "c_wake3": ["我三點起身。", "I woke up at three."], "c_also3": ["之後三點我又起身。", "Then I woke up again at three."], "c_val3": ["，佢係三點。", ", whose number was three."], "c_said3": ["話自己三點起身，", "says they woke at three,"], "c_seenat3": ["我三點見到", "At three I saw"], "c_but_said3": ["起身，但係佢話自己三點。", "awake, but they say it was three."], "c_peek_was3": ["佢明明係三點，", "Their number was really three,"], "c_wake4": ["我四點起身。", "I woke up at four."], "c_also4": ["之後四點我又起身。", "Then I woke up again at four."], "c_val4": ["，佢係四點。", ", whose number was four."], "c_said4": ["話自己四點起身，", "says they woke at four,"], "c_seenat4": ["我四點見到", "At four I saw"], "c_but_said4": ["起身，但係佢話自己四點。", "awake, but they say it was four."], "c_peek_was4": ["佢明明係四點，", "Their number was really four,"], "c_wake5": ["我五點起身。", "I woke up at five."], "c_also5": ["之後五點我又起身。", "Then I woke up again at five."], "c_val5": ["，佢係五點。", ", whose number was five."], "c_said5": ["話自己五點起身，", "says they woke at five,"], "c_seenat5": ["我五點見到", "At five I saw"], "c_but_said5": ["起身，但係佢話自己五點。", "awake, but they say it was five."], "c_peek_was5": ["佢明明係五點，", "Their number was really five,"], "c_wake6": ["我六點起身。", "I woke up at six."], "c_also6": ["之後六點我又起身。", "Then I woke up again at six."], "c_val6": ["，佢係六點。", ", whose number was six."], "c_said6": ["話自己六點起身，", "says they woke at six,"], "c_seenat6": ["我六點見到", "At six I saw"], "c_but_said6": ["起身，但係佢話自己六點。", "awake, but they say it was six."], "c_peek_was6": ["佢明明係六點，", "Their number was really six,"], "c_alone": ["得我一個起身，", "I was the only one awake,"], "c_peek": ["我偷睇咗", "and I peeked at"], "c_nopeek": ["我太眼瞓，冇偷睇到。", "I was too sleepy to peek."], "c_with": ["同我一齊起身嘅有", "Awake with me were"], "c_cake_there": ["嗰陣月餅仲喺度。", "The mooncake was still there then."], "c_cake_gone": ["嗰陣月餅已經唔見咗！", "The mooncake was already gone by then!"], "c_saw": ["我親眼見到", "I saw with my own eyes:"], "c_saw2": ["偷走月餅！", "stole the mooncake!"], "c_but_absent": ["但係我嗰陣冇見到佢。", "but I did not see them then."], "c_peeked": ["我偷睇過", "I peeked at"], "c_lie": ["佢講大話！", "They are lying!"], "c_suspect": ["我覺得神偷係", "I think the Bandit is"], "c_hunch": ["我有啲懷疑", "I have a hunch about"], "c_noclue": ["我冇乜線索，聽吓大家點講先。", "I have no clues yet. Let me hear what everyone says."], "c_sleepy": ["我好眼瞓，唔太記得發生咩事。", "I was so sleepy, I do not remember much."], "c_defend": ["我信", "I trust"], "claim_prompt": ["天光報到：每位真人玩家撳自己個名，揀你話自己幾點起身。可以講真話，亦可以講大話。", "Morning check-in: each human player taps their name and picks the hour they say they woke. Tell the truth or lie."], "bots_talk": ["而家聽吓電腦兔仔點講。", "Now listen to what the computer rabbits say."], "bots_done": ["電腦兔仔講完喇，到你哋傾。", "The computer rabbits are done. Your turn to talk."], "bot_votes": ["電腦兔仔都指咗喇，睇吓畫面。", "The computer rabbits have pointed too. Look at the screen."], "count_votes": ["幫真人玩家數手指，每隻手指撳一下加一票。", "Count the human fingers: tap plus once for each finger."]};
+var MB_LINES = {"intro": ["歡迎嚟到月餅神偷！中秋夜，一班兔仔守住最後一個月餅，但係佢哋好眼瞓。入面有一隻兔仔，其實係月餅神偷。今晚由我做主持，我會由一點叫到六點，等大家輪流起身。天光之後，大家一齊搵出邊個偷咗月餅！", "Welcome to Mooncake Bandit! On the night of the Moon Festival, a group of sleepy rabbits guards the last mooncake. But one of the rabbits is secretly the Mooncake Bandit. I will be your host tonight. I will call the hours from one to six, and each of you wakes up at your own hour. At dawn, work together to find out who took the mooncake!"], "rule_roll": ["每隻兔仔都會偷偷擲一粒骰，擲到幾多點，就係你幾點鐘起身。記住你嘅點數，唔好話俾人知。", "Each rabbit secretly rolls one die. The number you roll is the hour you wake up. Remember your number, and keep it to yourself."], "rule_alone": ["如果叫到你個鐘，得你一隻兔仔起身，你可以偷睇另一隻兔仔嘅點數，睇完就閉返眼。", "If you are the only rabbit awake at your hour, you may peek at one other rabbit's number, then close your eyes again."], "rule_group": ["如果同一個鐘有幾隻兔仔一齊起身，大家只可以互相望吓，唔可以偷睇。", "If several rabbits wake at the same hour, you may only look at each other. Nobody may peek."], "rule_bandit": ["月餅神偷起身嗰陣，一定要偷走月餅，就算有其他兔仔睇住都要偷！", "When the Bandit wakes, they must steal the mooncake, even if other rabbits are watching!"], "rule_dawn": ["天光之後，大家自由傾偈。你可以講真話，亦可以講大話，但唔可以俾人睇你嘅身份或者點數。", "At dawn, everyone talks freely. You may tell the truth or you may lie, but you may never show anyone your role or your number."], "rule_vote": ["傾完之後，大家一齊指住你覺得係神偷嘅兔仔。最多人指嘅兔仔要揭身份。捉到神偷，兔仔就贏；捉唔到，神偷就贏。", "After the talk, everyone points at the rabbit they think is the Bandit at the same time. The rabbit with the most fingers shows their role. Catch the Bandit and the rabbits win. Miss, and the Bandit wins."], "rule_lookout2": ["開咗把風兔嘅話，佢同神偷係同一隊，一開始已經知道對方係邊個，天光會幫神偷走甩。", "When the Lookout is on, it is on the Bandit's side. The two know each other from the start, and at dawn the Lookout helps the Bandit get away."], "rule_owl": ["夜更兔係好兔仔，佢會擲兩次，有兩個唔同嘅鐘數起身，所以見到嘅嘢多啲。", "The Night Owl is a good rabbit who rolls twice and wakes at two different hours, so they see more."], "rule_tie_revote2": ["揀咗「再指一次」嘅話，平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次；再平票，就當冇人被捉。", "With \"point again\" chosen, the tied rabbits sit out and everyone else points again, only at them. Another tie means nobody is caught."], "rule_tie_all2": ["揀咗「全部揭」嘅話，平票嘅兔仔全部揭身份，只要入面有神偷，兔仔就贏。", "With \"reveal all tied\" chosen, every tied rabbit shows their role. If the Bandit is among them, the rabbits win."], "setup": ["揀幾多個人玩，打埋大家嘅名，就可以開始。", "Choose how many are playing and type everyone's name, then we can begin."], "deal": ["而家派身份。每個人輪流攞 iPad，偷偷睇自己嘅身份，再擲骰。其他人望開啲，唔好偷睇！", "Now I will deal the roles. Take turns holding the iPad to see your role in secret, then roll your die. Everyone else, look away!"], "reveal_tap": ["準備好就撳住張卡，睇你嘅身份。", "When you are ready, press and hold the card to see your role."], "roll_now": ["而家撳粒骰，擲你嘅起身鐘數。", "Now tap the die to roll your wake-up hour."], "remember": ["記住你嘅點數，然後撳收埋。", "Remember your number, then tap Hide."], "pass_next": ["請將 iPad 交俾下一位兔仔。", "Please pass the iPad to the next rabbit."], "pass_next2": ["好，傳落去俾下一位，記得遮住個畫面。", "Good. Pass it on to the next player, and keep the screen covered."], "pass_next3": ["下一位，到你喇，接住部 iPad。", "Next one, your turn. Take the iPad."], "pass_next4": ["傳俾下一隻兔仔，其他人望第二度先。", "Pass it to the next rabbit. Everyone else, look somewhere else for now."], "all_ready": ["全部兔仔都準備好。將 iPad 放返枱中間，月餅都喺度喇。", "Every rabbit is ready. Put the iPad back in the middle of the table. The mooncake is right here."], "owl_note": ["今局有一隻夜更兔，佢會喺兩個鐘數起身。", "There is a Night Owl this round, who wakes at two hours."], "lookout_note": ["今局有一隻把風兔，佢同神偷係同一隊。", "There is a Lookout this round, on the Bandit's side."], "night1": ["天黑喇。所有兔仔，閉埋眼，瞓覺。", "Night falls. All rabbits, close your eyes and go to sleep."], "night2": ["月光好靚，兔仔好眼瞓。大家閉埋眼，唔好偷望。", "The moon is bright and the rabbits are sleepy. Everyone, close your eyes. No peeking."], "night3": ["夜深喇，嘘……全部兔仔閉眼，靜靜哋瞓。", "It is late. Shh. All rabbits close your eyes and sleep quietly."], "night4": ["熄燈喇。所有兔仔合埋眼，成個竇靜晒。", "Lights out. Every rabbit shut your eyes. The whole burrow goes quiet."], "night_tip": ["記住：叫到你個鐘數，先好擘大眼。", "Remember: open your eyes only when I call your hour."], "wake1": ["一點鐘。擲到一點嘅兔仔，擘大眼。", "One o'clock. Rabbits who rolled one, open your eyes."], "wake1b": ["噹噹噹，一點鐘到喇！一點嘅兔仔，起身睇吓。", "Ding ding ding, it is one o'clock! One o'clock rabbits, wake up and look around."], "wake1c": ["到一點喇。一點嘅兔仔，靜靜雞擘開眼。", "It is one now. One o'clock rabbits, quietly open your eyes."], "wake1d": ["一點正！係一點嘅，輕輕擘大眼啦。", "One on the dot! If you are one, gently open your eyes."], "sleep1": ["一點鐘過咗。一點嘅兔仔，閉返眼。", "One o'clock is over. One o'clock rabbits, close your eyes."], "sleep1b": ["一點嘅兔仔，收工，閉眼瞓返。", "One o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep1c": ["好，一點嘅，合返埋眼。", "Okay, one o'clock, eyes shut again."], "wake2": ["兩點鐘。擲到兩點嘅兔仔，擘大眼。", "Two o'clock. Rabbits who rolled two, open your eyes."], "wake2b": ["噹噹噹，兩點鐘到喇！兩點嘅兔仔，起身睇吓。", "Ding ding ding, it is two o'clock! Two o'clock rabbits, wake up and look around."], "wake2c": ["到兩點喇。兩點嘅兔仔，靜靜雞擘開眼。", "It is two now. Two o'clock rabbits, quietly open your eyes."], "wake2d": ["兩點正！係兩點嘅，輕輕擘大眼啦。", "Two on the dot! If you are two, gently open your eyes."], "sleep2": ["兩點鐘過咗。兩點嘅兔仔，閉返眼。", "Two o'clock is over. Two o'clock rabbits, close your eyes."], "sleep2b": ["兩點嘅兔仔，收工，閉眼瞓返。", "Two o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep2c": ["好，兩點嘅，合返埋眼。", "Okay, two o'clock, eyes shut again."], "wake3": ["三點鐘。擲到三點嘅兔仔，擘大眼。", "Three o'clock. Rabbits who rolled three, open your eyes."], "wake3b": ["噹噹噹，三點鐘到喇！三點嘅兔仔，起身睇吓。", "Ding ding ding, it is three o'clock! Three o'clock rabbits, wake up and look around."], "wake3c": ["到三點喇。三點嘅兔仔，靜靜雞擘開眼。", "It is three now. Three o'clock rabbits, quietly open your eyes."], "wake3d": ["三點正！係三點嘅，輕輕擘大眼啦。", "Three on the dot! If you are three, gently open your eyes."], "sleep3": ["三點鐘過咗。三點嘅兔仔，閉返眼。", "Three o'clock is over. Three o'clock rabbits, close your eyes."], "sleep3b": ["三點嘅兔仔，收工，閉眼瞓返。", "Three o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep3c": ["好，三點嘅，合返埋眼。", "Okay, three o'clock, eyes shut again."], "wake4": ["四點鐘。擲到四點嘅兔仔，擘大眼。", "Four o'clock. Rabbits who rolled four, open your eyes."], "wake4b": ["噹噹噹，四點鐘到喇！四點嘅兔仔，起身睇吓。", "Ding ding ding, it is four o'clock! Four o'clock rabbits, wake up and look around."], "wake4c": ["到四點喇。四點嘅兔仔，靜靜雞擘開眼。", "It is four now. Four o'clock rabbits, quietly open your eyes."], "wake4d": ["四點正！係四點嘅，輕輕擘大眼啦。", "Four on the dot! If you are four, gently open your eyes."], "sleep4": ["四點鐘過咗。四點嘅兔仔，閉返眼。", "Four o'clock is over. Four o'clock rabbits, close your eyes."], "sleep4b": ["四點嘅兔仔，收工，閉眼瞓返。", "Four o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep4c": ["好，四點嘅，合返埋眼。", "Okay, four o'clock, eyes shut again."], "wake5": ["五點鐘。擲到五點嘅兔仔，擘大眼。", "Five o'clock. Rabbits who rolled five, open your eyes."], "wake5b": ["噹噹噹，五點鐘到喇！五點嘅兔仔，起身睇吓。", "Ding ding ding, it is five o'clock! Five o'clock rabbits, wake up and look around."], "wake5c": ["到五點喇。五點嘅兔仔，靜靜雞擘開眼。", "It is five now. Five o'clock rabbits, quietly open your eyes."], "wake5d": ["五點正！係五點嘅，輕輕擘大眼啦。", "Five on the dot! If you are five, gently open your eyes."], "sleep5": ["五點鐘過咗。五點嘅兔仔，閉返眼。", "Five o'clock is over. Five o'clock rabbits, close your eyes."], "sleep5b": ["五點嘅兔仔，收工，閉眼瞓返。", "Five o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep5c": ["好，五點嘅，合返埋眼。", "Okay, five o'clock, eyes shut again."], "wake6": ["六點鐘。擲到六點嘅兔仔，擘大眼。", "Six o'clock. Rabbits who rolled six, open your eyes."], "wake6b": ["噹噹噹，六點鐘到喇！六點嘅兔仔，起身睇吓。", "Ding ding ding, it is six o'clock! Six o'clock rabbits, wake up and look around."], "wake6c": ["到六點喇。六點嘅兔仔，靜靜雞擘開眼。", "It is six now. Six o'clock rabbits, quietly open your eyes."], "wake6d": ["六點正！係六點嘅，輕輕擘大眼啦。", "Six on the dot! If you are six, gently open your eyes."], "sleep6": ["六點鐘過咗。六點嘅兔仔，閉返眼。", "Six o'clock is over. Six o'clock rabbits, close your eyes."], "sleep6b": ["六點嘅兔仔，收工，閉眼瞓返。", "Six o'clock rabbits, that is it. Eyes closed, back to sleep."], "sleep6c": ["好，六點嘅，合返埋眼。", "Okay, six o'clock, eyes shut again."], "five_left": ["仲有五秒。", "Five seconds left."], "night_end": ["六點鐘過咗……太陽就快出嚟。", "Six o'clock is over. The sun is about to rise."], "paused": ["暫停咗。準備好就撳繼續。", "Paused. Tap Continue when you are ready."], "dawn1": ["天光喇！所有兔仔擘大眼……咦，月餅唔見咗！", "Dawn! All rabbits, open your eyes. Oh no, the mooncake is gone!"], "dawn2": ["雞啼喇，大家起身！枱中間嗰個月餅，俾人偷咗！", "The rooster crows, everyone up! The mooncake in the middle has been stolen!"], "dawn3": ["早晨！月餅冇咗，神偷就喺你哋當中。", "Good morning! The mooncake is gone, and the Bandit is one of you."], "dawn4": ["太陽曬到入嚟喇，大家起身！咦？個碟空咗！", "The sun is streaming in, everyone up! Wait, the plate is empty!"], "discuss": ["而家開始傾偈。講吓你幾點起身、見到啲乜。可以講大話，但唔准俾人睇身份。", "Start talking now. Say what hour you woke and what you saw. You may lie, but nobody may show their role."], "discuss2": ["好，大家講吓琴晚發生咩事。可以吹水，但唔准攤牌。", "Okay, tell each other what happened last night. Bluffing is fine, but no showing your card."], "tip1": ["你係咪一個人起身？如果係，你偷睇咗邊個嘅點數？", "Were you awake alone? If so, whose number did you peek at?"], "tip2": ["有冇兔仔同你一齊起身？你見到佢哋做咩？", "Did anyone wake up with you? What did you see them do?"], "tip3": ["你起身嗰陣，月餅仲喺唔喺度？呢個好重要。", "When you woke up, was the mooncake still there? That matters a lot."], "tip4": ["留意吓，邊個講嘅鐘數同其他人對唔上。", "Listen for whose hour does not match what others say."], "tip5": ["神偷都要講自己幾點起身，佢會點樣講大話呢？", "The Bandit has to claim an hour too. How will they lie?"], "tip6": ["如果有兩隻兔仔講同一個鐘數，佢哋應該見過對方。", "If two rabbits claim the same hour, they should have seen each other."], "tip7": ["把風兔會幫神偷講大話，小心啲。", "The Lookout will lie for the Bandit. Be careful."], "time60": ["仲有一分鐘。", "One minute left."], "time60b": ["剩返一分鐘，諗清楚啲。", "One minute to go. Think it through."], "time10": ["十秒！", "Ten seconds!"], "time10b": ["最後十秒！", "Last ten seconds!"], "time_up": ["時間到！停一停。", "Time is up! Stop talking."], "time_up2": ["夠鐘！準備投票。", "Time! Get ready to vote."], "more_time": ["好，加多一分鐘。", "Okay, one more minute."], "vote_ready": ["準備投票。聽到「指」，就一齊指住你覺得係神偷嘅兔仔。", "Get ready to vote. When you hear \"point\", everyone points at the rabbit you think is the Bandit."], "vote_ready2": ["諗好未？我數三聲，聽到「指」就一齊指。", "Made up your mind? I will count to three. Point when you hear \"point\"."], "vote_321": ["三，二，一，指！", "Three, two, one, point!"], "tie_revote": ["平票！平票嘅兔仔唔使指，其他兔仔喺佢哋之中再指一次。", "A tie! The tied rabbits sit out, and everyone else points again, only at them."], "tie_none": ["又係平票……冇結論，神偷趁亂走甩咗！", "Another tie. No decision, and the Bandit slips away in the confusion!"], "no_decision": ["大家指到分晒，冇結論，神偷趁亂走甩咗！", "Everyone pointed somewhere different. No decision, and the Bandit slips away!"], "tie_all": ["平票！平票嘅兔仔，全部揭身份！", "A tie! All the tied rabbits show their roles!"], "bot_votes": ["電腦兔仔都指咗喇，睇吓畫面。", "The computer rabbits have pointed too. Look at the screen."], "bot_votes2": ["電腦兔仔都揀咗喇。", "The computer rabbits have made their picks."], "reveal": ["揭曉身份……", "Revealing the role..."], "reveal2": ["睇吓佢係乜嘢兔仔……", "Let us see what kind of rabbit this is..."], "caught1": ["捉到喇！佢就係月餅神偷！", "Caught! That is the Mooncake Bandit!"], "caught2": ["冇錯，就係佢！月餅搵返喇！", "That is right, it was them! The mooncake is back!"], "caught3": ["中咗！神偷俾你哋捉住喇！", "Got it! You caught the Bandit!"], "innocent1": ["唔係佢！佢係無辜嘅兔仔。", "Not them! That rabbit is innocent."], "innocent2": ["哎呀，捉錯咗，佢只係一隻眼瞓兔。", "Oops, wrong rabbit. That was just a sleepy rabbit."], "innocent3": ["冤枉呀！佢真係瞓到成晚。", "Wrongly accused! That rabbit really slept all night."], "caught_lookout": ["佢係把風兔！可惜神偷唔係佢。", "That is the Lookout! But it is not the Bandit."], "rabbits_win1": ["兔仔贏！月餅保住咗，大家一齊食月餅！", "The rabbits win! The mooncake is saved, so everyone gets a slice!"], "rabbits_win2": ["好兔仔大勝！神偷今晚冇月餅食。", "A big win for the good rabbits! No mooncake for the Bandit tonight."], "rabbits_win3": ["好嘢！兔仔齊心，月餅搶得返！", "Yes! The rabbits stuck together and won the mooncake back!"], "bandit_win1": ["神偷贏！月餅已經俾佢食咗！", "The Bandit wins! The mooncake has already been eaten!"], "bandit_win2": ["神偷走甩咗！大家再小心啲啦。", "The Bandit got away! Watch more closely next time."], "bandit_win3": ["神偷食飽飽，拍拍屁股走人！", "The Bandit ate well and strolled off!"], "bandit_win_team": ["神偷同把風一齊贏！", "The Bandit and the Lookout win together!"], "host_intro": ["今局由真人做主持。主持拎住 iPad，照住畫面讀，或者等我幫你讀。", "A person is hosting this round. The host holds the iPad and reads from the screen, or lets me read for them."], "nm0": ["蓮蓉", "Lotus"], "nm1": ["豆沙", "Red Bean"], "nm2": ["蛋黃", "Yolk"], "nm3": ["五仁", "Five Nut"], "nm4": ["奶黃", "Custard"], "nm5": ["芝麻", "Sesame"], "nm6": ["椰絲", "Coconut"], "c_wake1": ["我一點起身。", "I woke up at one."], "c_wake1b": ["我係一點醒嘅。", "I was up at one."], "c_also1": ["之後一點我又起身。", "Then I woke up again at one."], "c_val1": ["，佢係一點。", ", whose number was one."], "c_said1": ["話自己一點起身，", "says they woke at one,"], "c_seenat1": ["我一點見到", "At one I saw"], "c_but_said1": ["起身，但係佢話自己一點。", "awake, but they say it was one."], "c_peek_was1": ["佢明明係一點，", "Their number was really one,"], "c_wake2": ["我兩點起身。", "I woke up at two."], "c_wake2b": ["我係兩點醒嘅。", "I was up at two."], "c_also2": ["之後兩點我又起身。", "Then I woke up again at two."], "c_val2": ["，佢係兩點。", ", whose number was two."], "c_said2": ["話自己兩點起身，", "says they woke at two,"], "c_seenat2": ["我兩點見到", "At two I saw"], "c_but_said2": ["起身，但係佢話自己兩點。", "awake, but they say it was two."], "c_peek_was2": ["佢明明係兩點，", "Their number was really two,"], "c_wake3": ["我三點起身。", "I woke up at three."], "c_wake3b": ["我係三點醒嘅。", "I was up at three."], "c_also3": ["之後三點我又起身。", "Then I woke up again at three."], "c_val3": ["，佢係三點。", ", whose number was three."], "c_said3": ["話自己三點起身，", "says they woke at three,"], "c_seenat3": ["我三點見到", "At three I saw"], "c_but_said3": ["起身，但係佢話自己三點。", "awake, but they say it was three."], "c_peek_was3": ["佢明明係三點，", "Their number was really three,"], "c_wake4": ["我四點起身。", "I woke up at four."], "c_wake4b": ["我係四點醒嘅。", "I was up at four."], "c_also4": ["之後四點我又起身。", "Then I woke up again at four."], "c_val4": ["，佢係四點。", ", whose number was four."], "c_said4": ["話自己四點起身，", "says they woke at four,"], "c_seenat4": ["我四點見到", "At four I saw"], "c_but_said4": ["起身，但係佢話自己四點。", "awake, but they say it was four."], "c_peek_was4": ["佢明明係四點，", "Their number was really four,"], "c_wake5": ["我五點起身。", "I woke up at five."], "c_wake5b": ["我係五點醒嘅。", "I was up at five."], "c_also5": ["之後五點我又起身。", "Then I woke up again at five."], "c_val5": ["，佢係五點。", ", whose number was five."], "c_said5": ["話自己五點起身，", "says they woke at five,"], "c_seenat5": ["我五點見到", "At five I saw"], "c_but_said5": ["起身，但係佢話自己五點。", "awake, but they say it was five."], "c_peek_was5": ["佢明明係五點，", "Their number was really five,"], "c_wake6": ["我六點起身。", "I woke up at six."], "c_wake6b": ["我係六點醒嘅。", "I was up at six."], "c_also6": ["之後六點我又起身。", "Then I woke up again at six."], "c_val6": ["，佢係六點。", ", whose number was six."], "c_said6": ["話自己六點起身，", "says they woke at six,"], "c_seenat6": ["我六點見到", "At six I saw"], "c_but_said6": ["起身，但係佢話自己六點。", "awake, but they say it was six."], "c_peek_was6": ["佢明明係六點，", "Their number was really six,"], "c_alone": ["得我一個起身，", "I was the only one awake,"], "c_alone2": ["嗰陣淨係得我一個，", "It was just me then,"], "c_peek": ["我偷睇咗", "and I peeked at"], "c_peek2": ["我就偷睇咗", "so I took a peek at"], "c_nopeek": ["我太眼瞓，冇偷睇到。", "I was too sleepy to peek."], "c_nopeek2": ["我眼瞓到冇睇任何人。", "I was so drowsy I did not look at anyone."], "c_with": ["同我一齊起身嘅有", "Awake with me were"], "c_with2": ["我見到一齊起身嘅有", "I saw these rabbits awake with me:"], "c_cake_there": ["嗰陣月餅仲喺度。", "The mooncake was still there then."], "c_cake_there2": ["我起身嗰陣仲見到月餅。", "I could still see the mooncake when I woke."], "c_cake_gone": ["嗰陣月餅已經唔見咗！", "The mooncake was already gone by then!"], "c_cake_gone2": ["我一擘眼，月餅已經冇咗！", "The moment I opened my eyes, the mooncake was gone!"], "c_saw": ["我親眼見到", "I saw with my own eyes:"], "c_saw2": ["偷走月餅！", "stole the mooncake!"], "c_but_absent": ["但係我嗰陣冇見到佢。", "but I did not see them then."], "c_peeked": ["我偷睇過", "I peeked at"], "c_lie": ["佢講大話！", "They are lying!"], "c_lie2": ["佢呃人！", "They are fibbing!"], "c_suspect": ["我覺得神偷係", "I think the Bandit is"], "c_suspect2": ["我諗神偷係", "My guess for the Bandit is"], "c_hunch": ["我有啲懷疑", "I have a hunch about"], "c_hunch2": ["我覺得有啲古怪嘅係", "Something feels off about"], "c_noclue": ["我冇乜線索，聽吓大家點講先。", "I have no clues yet. Let me hear what everyone says."], "c_noclue2": ["我暫時未有頭緒，等你哋講多啲。", "No idea yet. Tell me more."], "c_noclue3": ["我冇咩發現喎。", "I did not spot anything."], "c_sleepy": ["我好眼瞓，唔太記得發生咩事。", "I was so sleepy, I do not remember much."], "c_sleepy2": ["瞓到好甜，乜都唔記得。", "I slept like a log and remember nothing."], "c_defend": ["我信", "I trust"], "claim_prompt": ["天光報到：每位真人玩家撳自己個名，揀你話自己幾點起身。可以講真話，亦可以講大話。", "Morning check-in: each human player taps their name and picks the hour they say they woke. Tell the truth or lie."], "bots_talk": ["而家聽吓電腦兔仔點講。", "Now listen to what the computer rabbits say."], "bots_talk2": ["到電腦兔仔講嘢。", "Over to the computer rabbits."], "bots_done": ["電腦兔仔講完喇，到你哋傾。", "The computer rabbits are done. Your turn to talk."], "bots_done2": ["好，到你哋喇。", "Okay, over to you."]};
+var MB_GROUPS = {"pass": ["pass_next", "pass_next2", "pass_next3", "pass_next4"], "night": ["night1", "night2", "night3", "night4"], "wake1": ["wake1", "wake1b", "wake1c", "wake1d"], "sleep1": ["sleep1", "sleep1b", "sleep1c"], "wake2": ["wake2", "wake2b", "wake2c", "wake2d"], "sleep2": ["sleep2", "sleep2b", "sleep2c"], "wake3": ["wake3", "wake3b", "wake3c", "wake3d"], "sleep3": ["sleep3", "sleep3b", "sleep3c"], "wake4": ["wake4", "wake4b", "wake4c", "wake4d"], "sleep4": ["sleep4", "sleep4b", "sleep4c"], "wake5": ["wake5", "wake5b", "wake5c", "wake5d"], "sleep5": ["sleep5", "sleep5b", "sleep5c"], "wake6": ["wake6", "wake6b", "wake6c", "wake6d"], "sleep6": ["sleep6", "sleep6b", "sleep6c"], "dawn": ["dawn1", "dawn2", "dawn3", "dawn4"], "discuss": ["discuss", "discuss2"], "time60": ["time60", "time60b"], "time10": ["time10", "time10b"], "time_up": ["time_up", "time_up2"], "vote_ready": ["vote_ready", "vote_ready2"], "bot_votes": ["bot_votes", "bot_votes2"], "reveal": ["reveal", "reveal2"], "caught": ["caught1", "caught2", "caught3"], "innocent": ["innocent1", "innocent2", "innocent3"], "rabbits_win": ["rabbits_win1", "rabbits_win2", "rabbits_win3"], "bandit_win": ["bandit_win1", "bandit_win2", "bandit_win3"], "c_wake1": ["c_wake1", "c_wake1b"], "c_wake2": ["c_wake2", "c_wake2b"], "c_wake3": ["c_wake3", "c_wake3b"], "c_wake4": ["c_wake4", "c_wake4b"], "c_wake5": ["c_wake5", "c_wake5b"], "c_wake6": ["c_wake6", "c_wake6b"], "c_alone": ["c_alone", "c_alone2"], "c_peek": ["c_peek", "c_peek2"], "c_nopeek": ["c_nopeek", "c_nopeek2"], "c_with": ["c_with", "c_with2"], "c_cake_there": ["c_cake_there", "c_cake_there2"], "c_cake_gone": ["c_cake_gone", "c_cake_gone2"], "c_lie": ["c_lie", "c_lie2"], "c_suspect": ["c_suspect", "c_suspect2"], "c_hunch": ["c_hunch", "c_hunch2"], "c_noclue": ["c_noclue", "c_noclue2", "c_noclue3"], "c_sleepy": ["c_sleepy", "c_sleepy2"], "bots_talk": ["bots_talk", "bots_talk2"], "bots_done": ["bots_done", "bots_done2"]};
 
 // 月餅神偷 Mooncake Bandit: game rules, no DOM. Works in the page and in Node tests.
 var MB = (function () {
@@ -364,6 +365,7 @@ var MB = (function () {
   function vote(s, accused, stage) {
     accused = accused.filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (!accused.length) throw new Error('pick someone');
+    if (accused.length > 1 && accused.length >= s.names.length - 1 && s.opts.tie === 'revote' && (!stage || stage === 1)) return finish(s, [], true); // nobody left to point again
     if (accused.length > 1 && s.opts.tie === 'revote') {
       if (!stage || stage === 1) return { kind: 'revote', tied: accused };
       return finish(s, [], true);
@@ -384,7 +386,7 @@ var MB = (function () {
 
   return { ROLE: ROLE, defaultsFor: defaultsFor, deal: deal, rollHours: rollHours, newRound: newRound, setRoll: setRoll,
     banditIndex: banditIndex, lookoutIndex: lookoutIndex, wakers: wakers, lone: lone, tapMooncake: tapMooncake,
-    endHour: endHour, canPeek: canPeek, peek: peek, vote: vote };
+    endHour: endHour, canPeek: canPeek, peek: peek, vote: vote, noDecision: function (s) { return finish(s, [], true); } };
 })();
 if (typeof module !== 'undefined') module.exports = MB;
 
@@ -497,7 +499,7 @@ var MBBOT = (function () {
       if (t >= 0 && ev.sc[t] >= 2) { rec.sus = t; sp.push('c_suspect', { n: t }, { p: 'dot' }); } else sp.push('c_noclue');
     } else {
       if (rng() < 0.4) { var r = pick(rng, s.names.map(function (x, j) { return j; }).filter(function (j) { return j !== i; })); rec.sus = r; sp.push('c_hunch', { n: r }, { p: 'dot' }); }
-      else sp.push('c_noclue');
+      else if (rng() < 0.5) sp.push('c_noclue'); // sometimes just stop talking
     }
     return rec;
   }
@@ -753,8 +755,18 @@ if (typeof module !== 'undefined') module.exports = ART;
     });
   }
   // say(ids) -> Promise resolved when finished (or right away when voice is off)
+  // a group name stands for several phrasings; pick one, avoiding what was said a moment ago
+  var GROUPS = MB_GROUPS, recent = [];
+  function resolveId(id) {
+    if (typeof id !== 'string' || !GROUPS[id]) return id;
+    var all = GROUPS[id], fresh = all.filter(function (x) { return recent.indexOf(x) < 0; });
+    var pool = fresh.length ? fresh : all, p = pool[Math.floor(Math.random() * pool.length)];
+    recent.push(p); if (recent.length > 14) recent.shift();
+    return p;
+  }
   function say(ids, keep) {
     if (typeof ids === 'string') ids = [ids];
+    ids = ids.map(resolveId);
     if (!keep) stopVoice();
     var tok = sayToken, langs = voiceLangs(), p = Promise.resolve();
     if (window.__MB_TEST) { window.__said = (window.__said || []).concat(ids.filter(function (x) { return typeof x === 'string'; })); if (!window.__MB_REALSAY) return p; }
@@ -913,7 +925,7 @@ if (typeof module !== 'undefined') module.exports = ART;
     $('dealCard').innerHTML = '<div class="rolecard back" id="cardBack"><div style="font-size:64px">🔒</div><div style="font-size:22px;margin-top:8px">我係 ' + esc(st.names[i]) + '<br>撳一下睇身份</div><div class="en" style="margin-top:6px">I am ' + esc(st.names[i]) + '. Tap to see my role.</div></div>';
     $('dealBtns').innerHTML = '';
     $('cardBack').onclick = function () { revealCard(i); };
-    if (first) say(i === 0 ? ['deal', 'reveal_tap'] : ['reveal_tap']); else say(pick(['pass_next', 'pass_next2']));
+    if (first) say(i === 0 ? ['deal', 'reveal_tap'] : ['reveal_tap']); else say('pass');
   }
   function nm(i) { return esc(st.names[i]) + (st.isBot[i] ? ' 🤖' : ''); }
   function teamLine(i) {
@@ -939,7 +951,7 @@ if (typeof module !== 'undefined') module.exports = ART;
     $('dealBtns').innerHTML = '<button class="primary big" id="hideBtn" ' + (rolled ? '' : 'disabled') + '>記住咗，收埋<small>Got it, hide</small></button>';
     $('hideBtn').onclick = function () { nextDeal(); };
     if (!rolled) {
-      say('roll_now', true);
+      if (i === 0) say('roll_now', true); // the screen says it too, so only the first player hears it
       $('dieBtn').onclick = function () {
         var d = $('dieBtn'); d.onclick = null; d.classList.add('rolling');
         var spins = 0, iv = setInterval(function () { d.innerHTML = ART.die(1 + (spins++ % 6), 84); }, 70);
@@ -947,7 +959,7 @@ if (typeof module !== 'undefined') module.exports = ART;
           clearInterval(iv);
           MB.setRoll(st, i, forcedRoll(i) || MB.rollHours(st.roles[i], rand)); saveGame();
           $('rollBox').outerHTML = hoursHTML(st.hours[i]);
-          $('hideBtn').disabled = false; say('remember', true);
+          $('hideBtn').disabled = false; if (i === 0) say('remember', true);
         }, window.__MB_TEST ? 10 : 900);
       };
     }
@@ -963,12 +975,12 @@ if (typeof module !== 'undefined') module.exports = ART;
     var o = st.opts, t = '將 iPad 放返枱中間。 Put the iPad in the middle of the table.';
     if (o.host === 'human') t = '交 iPad 俾主持。主持唔好俾玩家睇到畫面。 Hand the iPad to the host.';
     $('readyText').textContent = t;
-    var ids = ['all_ready']; if (o.lookout) ids.push('lookout_note'); if (o.owl) ids.push('owl_note'); if (o.host === 'human') ids.push('host_intro'); ids.push('ready_go');
+    var ids = ['all_ready']; if (o.lookout) ids.push('lookout_note'); if (o.owl) ids.push('owl_note'); if (o.host === 'human') ids.push('host_intro');
     say(ids);
   }
   $('nightBtn').onclick = function () {
     unlockAudio(); st.phase = 'night'; st.hour = 0; saveGame();
-    if (st.opts.host === 'human') { showHostHour(); say(pick(['night1', 'night2', 'night3'])); } else startNight(false);
+    if (st.opts.host === 'human') { showHostHour(); say('night'); } else startNight(false);
   };
 
   // ---------- night (app hosts) ----------
@@ -996,34 +1008,35 @@ if (typeof module !== 'undefined') module.exports = ART;
     var startH = Math.max(1, st.hour || 1);
     (async function () {
       if (paused) { say('paused'); await waitResume(rid); renderNight(); }
-      if (!st.hour) { await say([pick(['night1', 'night2', 'night3']), 'night_tip']); await wait(2, rid); }
+      if (!st.hour) { await say(firstNight ? ['night', 'night_tip'] : ['night']); await wait(2, rid); }
       for (var h = startH; h <= 6; h++) {
         if (rid !== runId) return;
         await waitResume(rid);
         st.hour = h; saveGame(); renderNight();
-        await say(pick(['wake' + h, 'wake' + h + 'b']));
+        await say('wake' + h);
         if (rid !== runId) return;
         windowOpen = h; showPeekBtn(); renderBots();
         var W = st.opts.wake, warned = false, botDone = false;
         await wait(W, rid, function (left) {
           setWindow(true, left / W);
           if (!botDone && left <= W * 0.7) { botDone = true; botsAct(h); }
-          if (!warned && W >= 8 && left <= 5) { warned = true; say('five_left', true); }
+          if (!warned && firstNight && h === 1 && W >= 8 && left <= 5) { warned = true; say('five_left', true); } // only once, to teach the length
         });
         if (rid !== runId) return;
         windowOpen = 0; $('peekBtn').hidden = true; closePeek(); setWindow(false); renderBots();
         if (MB.endHour(st, h)) renderNight();
         saveGame();
-        await say(pick(['sleep' + h, 'sleep_gen']));
+        await say('sleep' + h);
         await wait(1.5, rid);
       }
       if (rid !== runId) return;
+      firstNight = false;
       await say('night_end'); await wait(1, rid);
       if (rid !== runId) return;
       startDawn(true);
     })();
   }
-  var windowOpen = 0;
+  var windowOpen = 0, firstNight = true;
   function showPeekBtn() { var w = MB.canPeek(st, windowOpen); $('peekBtn').hidden = w < 0 || st.isBot[w]; }
   function botsAct(h) {
     var r = MBBOT.night(st, h, rand); saveGame();
@@ -1128,22 +1141,22 @@ if (typeof module !== 'undefined') module.exports = ART;
     ['clock', 'dawnTip', 'dawnBtns', 'dawnBtns2'].forEach(function (id) { $(id).hidden = needClaims; });
     $('claimBox').hidden = !needClaims;
     renderTalkLog();
-    if (needClaims) { drawClaims(); if (fresh) say([pick(['dawn1', 'dawn2', 'dawn3']), 'claim_prompt']); return; }
+    if (needClaims) { drawClaims(); if (fresh) say(['dawn', 'claim_prompt']); return; }
     (async function () {
-      if (fresh) await say([pick(['dawn1', 'dawn2', 'dawn3']), 'discuss']);
+      if (fresh) await say(['dawn', 'discuss']);
       await talkTimer(rid);
     })();
   }
   async function talkTimer(rid) {
     var tips = ['tip1', 'tip2', 'tip3', 'tip4', 'tip5', 'tip6']; if (st.opts.lookout) tips.push('tip7');
-    var lastTip = talkLeft, spoke = {}, prev = talkLeft;
+    var lastTip = talkLeft, spoke = {}, prev = talkLeft, tipsSaid = 0;
     await wait(talkLeft, rid, function (left) {
       talkLeft = left; st.talkLeft = left;
       var m = Math.floor(Math.ceil(left) / 60), sec = Math.ceil(left) % 60;
       $('clock').textContent = m + ':' + (sec < 10 ? '0' : '') + sec;
-      [[60, 'time60'], [30, 'time30'], [10, 'time10']].forEach(function (x) { if (prev > x[0] && left <= x[0] && !spoke[x[1]]) { spoke[x[1]] = 1; say(x[1], true); } });
-      if (lastTip - left >= 40 && left > 35 && tips.length) {
-        lastTip = left; var t = tips.splice(Math.floor(Math.random() * tips.length), 1)[0];
+      [[60, 'time60'], [10, 'time10']].forEach(function (x) { if (prev > x[0] && left <= x[0] && !spoke[x[1]]) { spoke[x[1]] = 1; say(x[1], true); } });
+      if (lastTip - left >= 70 && left > 70 && tips.length && tipsSaid < 2) { // a couple of hints, not a running commentary
+        lastTip = left; tipsSaid++; var t = tips.splice(Math.floor(Math.random() * tips.length), 1)[0];
         $('dawnTip').textContent = LINES[t][0] + ' ' + LINES[t][1]; say(t, true);
       }
       prev = left;
@@ -1185,7 +1198,7 @@ if (typeof module !== 'undefined') module.exports = ART;
       await say('bots_talk');
       for (var k = 0; k < order.length; k++) {
         if (rid !== runId) return;
-        var rec = MBBOT.speak(st, order[k], rand); st.talk.push(rec); saveGame(); renderTalkLog();
+        var rec = MBBOT.speak(st, order[k], rand); rec.sp = rec.sp.map(resolveId); st.talk.push(rec); saveGame(); renderTalkLog(); // wording fixed now so screen and voice match
         await say([{ n: rec.i }].concat(rec.sp));
         await wait(0.6, rid);
       }
@@ -1243,10 +1256,10 @@ if (typeof module !== 'undefined') module.exports = ART;
       });
       $('botVoteBox').innerHTML = lines.join('');
       st.botVotes = tally.slice(); saveGame();
-      say('vote_321').then(function () { if (cur !== 'vote') return; say(['bot_votes', 'count_votes'], true); });
+      say('vote_321').then(function () { if (cur !== 'vote') return; say('bot_votes', true); });
       $('voteText').textContent = '電腦兔仔嘅票已經計咗。真人每隻手指撳一下「＋」。最多票嘅兔仔會被捉。 Computer votes are in. Tap + once for each human finger.';
     } else {
-      say('vote_321').then(function () { if (cur !== 'vote') return; say('vote_enter', true); });
+      say('vote_321');
       $('voteText').textContent = '數吓邊個最多手指，撳佢個名。平票就撳晒佢哋。 Tap the name with the most fingers. Tie? Tap them all.';
     }
     drawVoteGrid();
@@ -1266,7 +1279,7 @@ if (typeof module !== 'undefined') module.exports = ART;
         d.querySelectorAll('button').forEach(function (bt) { bt.onclick = function () { tally[i] = Math.max(0, tally[i] + +bt.dataset.d); drawVoteGrid(); }; });
         g.appendChild(d);
       });
-      voteSel = top; $('voteOk').disabled = !top.length; return;
+      voteSel = top; $('voteOk').disabled = !top.length && voteStage < 2; return; // in the second round, no fingers at all means no decision
     }
     st.names.forEach(function (x, i) {
       var b = document.createElement('button'); b.textContent = st.names[i];
@@ -1280,6 +1293,7 @@ if (typeof module !== 'undefined') module.exports = ART;
     });
   }
   $('voteOk').onclick = function () {
+    if (!voteSel.length && tally && voteStage === 2) return showResult(MB.noDecision(st), false, 'no_decision');
     if (!voteSel.length) return;
     var r = MB.vote(st, voteSel, voteStage);
     if (r.kind === 'revote') {
@@ -1289,7 +1303,7 @@ if (typeof module !== 'undefined') module.exports = ART;
       $('voteGrid').innerHTML = ''; $('botVoteBox').innerHTML = ''; $('voteGoBox').hidden = false;
       say('tie_revote'); return;
     }
-    showResult(r, voteSel.length > 1 && st.opts.tie === 'all');
+    showResult(r, voteSel.length > 1 && st.opts.tie === 'all', r.none && voteStage === 1 ? 'no_decision' : null);
   };
 
   // ---------- result ----------
@@ -1299,11 +1313,11 @@ if (typeof module !== 'undefined') module.exports = ART;
     try { localStorage.setItem(SCORES, JSON.stringify(sc)); } catch (e) {}
   }
   function loadScores() { try { return JSON.parse(localStorage.getItem(SCORES) || '{}'); } catch (e) { return {}; } }
-  function showResult(r, tieAll) {
+  function showResult(r, tieAll, noneLine) {
     st.phase = 'over'; saveGame(); addScores(r); show('result'); keepAwake(false);
     var box = $('revealBox'); box.innerHTML = ''; $('verdict').textContent = ''; $('roleTable').innerHTML = '';
     var seq = [];
-    if (r.none) seq.push(['tie_none']);
+    if (r.none) seq.push([noneLine || 'tie_none']);
     else { if (tieAll) seq.push(['tie_all']); seq.push(['reveal']); }
     (async function () {
       var rid = ++runId;
@@ -1315,7 +1329,7 @@ if (typeof module !== 'undefined') module.exports = ART;
         box.appendChild(d);
       });
       var lines = [];
-      if (!r.none) r.accused.forEach(function (i) { var role = st.roles[i]; lines.push(role === R.BANDIT ? pick(['caught1', 'caught2']) : role === R.LOOKOUT ? 'caught_lookout' : pick(['innocent1', 'innocent2'])); });
+      if (!r.none) r.accused.forEach(function (i) { var role = st.roles[i]; lines.push(role === R.BANDIT ? 'caught' : role === R.LOOKOUT ? 'caught_lookout' : 'innocent'); });
       if (!r.caught) {
         var b = MB.banditIndex(st), d2 = document.createElement('div'); d2.className = 'rv'; d2.style.outline = '4px solid #d8433a';
         d2.innerHTML = ART.rabbit('bandit', 96, false) + '<b>' + esc(st.names[b]) + '</b>真正嘅神偷<div class="en">The real Bandit</div>';
@@ -1324,8 +1338,7 @@ if (typeof module !== 'undefined') module.exports = ART;
       var v = $('verdict');
       v.className = 'verdict ' + (r.caught ? 'good' : 'bad');
       v.innerHTML = r.caught ? '🐰 兔仔贏！<div class="en">The rabbits win!</div>' : '🥮 神偷贏！<div class="en">The Bandit wins!</div>';
-      lines.push(r.caught ? pick(['rabbits_win1', 'rabbits_win2']) : (MB.lookoutIndex(st) >= 0 ? 'bandit_win_team' : pick(['bandit_win1', 'bandit_win2'])));
-      lines.push('score');
+      lines.push(r.caught ? 'rabbits_win' : (MB.lookoutIndex(st) >= 0 ? 'bandit_win_team' : 'bandit_win'));
       drawTable(r);
       say(lines, true);
     })();
@@ -1340,7 +1353,7 @@ if (typeof module !== 'undefined') module.exports = ART;
     var steal = st.stolenAt ? '月餅喺 ' + st.stolenAt + ' 點俾人偷走。 The mooncake was taken at ' + st.stolenAt + " o'clock." : '';
     $('roleTable').innerHTML = html + '<tr><td colspan="5" class="note">' + steal + '</td></tr>';
   }
-  $('nextRound').onclick = function () { unlockAudio(); var names = st.names.slice(), bots = st.isBot.slice(), lv = st.level; say('again'); newRound(names, bots, lv); };
+  $('nextRound').onclick = function () { unlockAudio(); var names = st.names.slice(), bots = st.isBot.slice(), lv = st.level; newRound(names, bots, lv); };
   $('toHome').onclick = showHome;
 
   // ---------- scores ----------
@@ -1356,11 +1369,11 @@ if (typeof module !== 'undefined') module.exports = ART;
   $('scoreReset').onclick = function () { if (confirm('清除所有分數？ Clear all scores?')) { try { localStorage.removeItem(SCORES); } catch (e) {} openScores(); } };
 
   // ---------- rules ----------
-  var RULE_IDS = ['intro', 'rule_roll', 'rule_alone', 'rule_group', 'rule_bandit', 'rule_dawn', 'rule_vote', 'rule_lookout', 'rule_owl', 'rule_tie_revote', 'rule_tie_all'];
+  var RULE_IDS = ['intro', 'rule_roll', 'rule_alone', 'rule_group', 'rule_bandit', 'rule_dawn', 'rule_vote', 'rule_lookout2', 'rule_owl', 'rule_tie_revote2', 'rule_tie_all2'];
   function rulesHTML() {
     var li = function (id) { return '<li>' + LINES[id][0] + '<span class="en">' + LINES[id][1] + '</span></li>'; };
     return '<h2>點樣玩 <small>How to play</small></h2><ol>' + RULE_IDS.slice(0, 7).map(li).join('') + '</ol>' +
-      '<h3>特別角色 Special roles</h3><ul>' + ['rule_lookout', 'rule_owl'].map(li).join('') + '</ul>' +
+      '<h3>特別角色 Special roles</h3><ul>' + ['rule_lookout2', 'rule_owl'].map(li).join('') + '</ul>' +
       '<h3>人數同平衡 Group size and balance</h3><ul>' +
       '<li>4–5 人：1 神偷對 3–4 隻兔仔。人少時大家亂指好易平票，舊玩法平票全部揭，兔仔幾乎包贏，所以預設平票再指一次，再平就神偷走甩。<span class="en">4–5 players: 1 Bandit against 3–4 rabbits. With few voters, ties happen often and revealing everyone tied lets the rabbits win almost every time, so a tie means pointing again, and a second tie lets the Bandit escape.</span></li>' +
       '<li>6 人：標準玩法，平票全部揭。<span class="en">6 players: the standard game; all tied rabbits are revealed.</span></li>' +
