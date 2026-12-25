@@ -110,6 +110,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
 .tbl .win { color: #8fe3ae; font-weight: 700; }
 /* review */
 dialog.review { max-width: min(860px, 96vw); }
+dialog.review .note { color: #5b6b7c; }
 dialog.review h3 small, dialog.review h2 small { font-size: 15px; color: #66788a; font-weight: 400; }
 dialog.review h4 { margin: 12px 0 4px; font-size: 18px; }
 .rvl { list-style: none; padding: 0; margin: 0; }
@@ -620,6 +621,7 @@ var MBREVIEW = (function () {
     var who = function (a, en) { return a.map(nm).join(en ? ', ' : '、'); };
     var hz = function (a) { return a.join('、') + ' 點'; };
     var he = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : String(a[0]); };
+    var heOr = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1] : String(a[0]); };
     var wk = function (h) { return MB.wakers(s, h); };
     var fact = function (zh, en) { return { tag: 'fact', zh: zh, en: en }; };
     var guess = function (zh, en, wz, we) { return { tag: 'guess', zh: zh, en: en, why: [wz, we] }; };
@@ -694,7 +696,7 @@ var MBREVIEW = (function () {
       c.h.filter(function (h) { return t.indexOf(h) < 0; }).forEach(function (h) {
         var ww = wk(h).filter(function (j) { return j !== i; });
         if (ww.length) { rz.push(h + ' 點醒緊嘅 ' + who(ww) + ' 知佢唔喺度'); re.push(who(ww, 1) + ', awake at ' + h + ', knew they were not there'); }
-        else { rz.push(h + ' 點冇人醒，冇人拆得穿'); re.push('nobody was awake at ' + h + ' to check'); }
+        else { rz.push(h + ' 點冇人醒，冇人拆得穿'); re.push('Nobody was awake at ' + h + ' to check'); }
       });
       t.filter(function (h) { return c.h.indexOf(h) < 0; }).forEach(function (h) {
         var ww = wk(h).filter(function (j) { return j !== i; });
@@ -726,7 +728,7 @@ var MBREVIEW = (function () {
       var ps = possible(p.by);
       give.push(fact(nm(p.by) + ' ' + p.h + ' 點偷睇到神偷係 ' + bh + ' 點起身。', nm(p.by) + ' peeked at ' + p.h + ' and saw the Bandit wakes at ' + bh + '.'));
       if (!team(p.by) && ps.P.indexOf(bh) >= 0 && ps.P.length <= 2) give.push(guess(nm(p.by) + ' 應該可以收窄到神偷係 ' + hz(ps.P) + '起身，所以 ' + nm(b) + ' 好可疑。',
-        nm(p.by) + ' could narrow the Bandit down to ' + he(ps.P) + ", so " + nm(b) + ' looked guilty.', ps.why[0] + '。', ps.why[1] + '.'));
+        nm(p.by) + ' could narrow the Bandit down to ' + heOr(ps.P) + ", so " + nm(b) + ' looked guilty.', ps.why[0] + '。', ps.why[1] + '.'));
     });
     [b, L].forEach(function (i) {
       if (i < 0) return;
@@ -794,19 +796,19 @@ var MBREVIEW = (function () {
         items.push(sureB ? fact('佢知神偷係 ' + nm(b) + '。', 'They knew the Bandit was ' + nm(b) + '.')
           : guess('神偷係 ' + who(sawK.with) + ' 其中一個。', 'The Bandit was one of ' + who(sawK.with, 1) + '.', '月餅喺佢哋醒緊嗰陣自動唔見，見唔到邊個攞。', 'The mooncake vanished by itself, so nobody saw who took it.'));
       } else {
-        if (ps.P.length) items.push(guess('神偷應該係 ' + hz(ps.P) + '起身。', 'The Bandit must have woken at ' + he(ps.P) + '.', ps.why[0] + '，而神偷一晚只起身一次，就係月餅唔見嗰個鐘。', ps.why[1] + ', and the Bandit wakes once, at the hour the mooncake goes.'));
+        if (ps.P.length) items.push(guess('神偷應該係 ' + hz(ps.P) + '起身。', 'The Bandit must have woken at ' + heOr(ps.P) + '.', ps.why[0] + '，而神偷一晚只起身一次，就係月餅唔見嗰個鐘。', ps.why[1] + ', and the Bandit wakes once, at the hour the mooncake goes.'));
         var cleared = uniq([].concat.apply([], K.map(function (k) { return k.with; })));
         if (cleared.length) items.push(guess(who(cleared) + ' 唔會係神偷。', who(cleared, 1) + ' could not be the Bandit.', '同 ' + nm(i) + ' 一齊醒嗰陣，月餅冇唔見。', 'the mooncake did not vanish while they were awake with ' + nm(i) + '.'));
         var sus = s.names.map(function (y, j) { return j; }).filter(function (j) {
           if (j === i || cleared.indexOf(j) >= 0) return false;
           var c = claimOf(j); return c && c.h.some(function (h) { return ps.P.indexOf(h) >= 0; });
         });
-        if (sus.length && ps.P.length < 6) items.push(guess('照大家報嘅鐘，最可疑係 ' + who(sus) + '。', 'Going by the hours people said, the likeliest are ' + who(sus, 1) + '.', '佢哋報嘅鐘喺 ' + hz(ps.P) + '入面；不過報嘅鐘可能係大話。', 'the hours they said fall in ' + he(ps.P) + ', though a said hour can be a lie.'));
+        if (sus.length && ps.P.length < 6) items.push(guess('照大家報嘅鐘，最可疑係 ' + who(sus) + '。', 'Going by the hours people said, the likeliest are ' + who(sus, 1) + '.', '佢哋報嘅鐘喺 ' + hz(ps.P) + '入面；不過報嘅鐘可能係大話。', 'the hours they said fall in ' + heOr(ps.P) + ', though a said hour can be a lie.'));
         K.forEach(function (k) {
           if (k.peek < 0) return;
           var v = s.hours[k.peek];
-          if (!v.some(function (h) { return ps.P.indexOf(h) >= 0; })) items.push(guess(nm(k.peek) + ' 唔會係神偷。', nm(k.peek) + ' could not be the Bandit.', '偷睇到佢係 ' + hz(v) + '，唔喺 ' + hz(ps.P) + '入面。', 'their number (' + he(v) + ') is outside ' + he(ps.P) + '.'));
-          else if (ps.P.length <= 2) items.push(guess(nm(k.peek) + ' 好可疑。', nm(k.peek) + ' looked guilty.', '偷睇到佢係 ' + hz(v) + '，正好喺 ' + hz(ps.P) + '入面；不過同一個鐘可能仲有其他人。', 'their number (' + he(v) + ') fits ' + he(ps.P) + ', though others may share that hour.'));
+          if (!v.some(function (h) { return ps.P.indexOf(h) >= 0; })) items.push(guess(nm(k.peek) + ' 唔會係神偷。', nm(k.peek) + ' could not be the Bandit.', '偷睇到佢係 ' + hz(v) + '，唔喺 ' + hz(ps.P) + '入面。', 'their number (' + he(v) + ') is outside ' + heOr(ps.P) + '.'));
+          else if (ps.P.length <= 2) items.push(guess(nm(k.peek) + ' 好可疑。', nm(k.peek) + ' looked guilty.', '偷睇到佢係 ' + hz(v) + '，正好喺 ' + hz(ps.P) + '入面；不過同一個鐘可能仲有其他人。', 'their number (' + he(v) + ') fits ' + heOr(ps.P) + ', though others may share that hour.'));
         });
       }
       // lies this rabbit could see with their own eyes
