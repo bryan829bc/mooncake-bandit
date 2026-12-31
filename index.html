@@ -237,7 +237,7 @@ dialog li { font-size: 19px; } dialog li .en { font-size: 16px; color: #3f5064; 
 .bplay { display: flex; flex-direction: column; gap: 6px; } .bplay button { min-width: 84px; padding: 8px 10px; font-size: 18px; }
 .ballrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 6px; }
 #briefBody h3, #rulesBody h3 { margin: 14px 0 4px; font-size: 22px; } #briefBody h3 small { color: var(--muted); font-weight: 400; font-size: 16px; }
-dialog .brow { border-top-color: #e3dccb; } dialog .btxt b { color: #7a4f00; } dialog .btxt .en { color: #3f5064; }
+dialog .brow { border-top-color: #e3dccb; } dialog .btxt b { color: #5e3b00; } dialog .btxt .en { color: #3f5064; }
 .bart svg { display: block; }
 .rolecard { border: 6px solid #2b2433; padding: 0 0 14px; overflow: hidden auto; height: min(640px, 78dvh); min-height: 0; gap: 4px; } /* every card the same size, whatever its text */
 .rolecard.back { height: min(640px, 78dvh); }
@@ -270,6 +270,9 @@ dialog .brow { border-top-color: #e3dccb; } dialog .btxt b { color: #7a4f00; } d
 .role-bandit .rc-band { background: repeating-linear-gradient(45deg, #3a3446 0 10px, #2b2433 10px 20px); background-color: #2f2939; }
 .role-rabbit .rc-band { background: radial-gradient(circle, #4a4358 3px, transparent 4px) 0 0 / 16px 16px, #2f2939; background-color: #2f2939; }
 .role-scape .rc-band { background: linear-gradient(135deg, #433c50 25%, transparent 25%) -10px 0 / 20px 20px, linear-gradient(225deg, #433c50 25%, transparent 25%) -10px 0 / 20px 20px, #2f2939; background-color: #2f2939; }
+/* 1/1/2027 (4): locked card back and rules page text, all 7:1 or more */
+.rolecard.back .en { color: #e2e7fa !important; font-size: 17px; }
+.rolecard.back { background: repeating-linear-gradient(45deg, #24305a 0 16px, #2a3768 16px 32px); background-color: #27335f; }
 </style>
 </head>
 <body>
